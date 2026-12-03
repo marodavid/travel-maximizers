@@ -256,14 +256,66 @@ const translations = {
       ]
     },
     sample: {
-      "title": "Así se ve un día en tu itinerario",
-      "eyebrow": "Ejemplo ilustrativo · Tokio en familia",
-      "description": "Una base bien elegida y un plan con margen para ir a vuestro ritmo.",
-      "items": [
-        "Mañana: paseo por Asakusa y tiempo para explorar sin prisas.",
-        "Mediodía: comer cerca y volver al alojamiento si toca siesta.",
-        "Tarde: parque en Sumida si acompaña el tiempo; un plan bajo techo si llueve.",
-        "Logística: indicaciones desde vuestro alojamiento, alternativas de transporte y qué reservar primero."
+      "title": "Un día en Tokio en familia",
+      "eyebrow": "Así se ve un itinerario a medida",
+      "description": "De las vistas de Shibuya al bosque de Meiji Jingu. Con las paradas, las salidas y los pequeños detalles que os ahorran tiempo sobre la marcha.",
+      "stops": [
+        {
+          "period": "Mañana",
+          "title": "Shibuya Sky",
+          "time": "10:30",
+          "description": "Tenéis entradas para el mirador a las 10:30. Dejad unos minutos de margen para encontrar el ascensor.",
+          "route": {
+            "label": "Unos 20 min en metro",
+            "legs": [
+              {
+                "line": "E",
+                "name": "Ōedo",
+                "direction": "dirección Roppongi / Shinjuku · 2 paradas",
+                "stations": "Azabu-juban (E22) → Aoyama-itchome (E24)"
+              },
+              {
+                "line": "Z",
+                "name": "Hanzōmon",
+                "direction": "dirección Shibuya · 2 paradas",
+                "stations": "Aoyama-itchome (Z03) → Shibuya (Z01)"
+              }
+            ]
+          },
+          "detail": {
+            "label": "Cómo llegar a la entrada",
+            "text": "En Shibuya, seguid las señales de Shibuya Scramble Square / salida B6. Subid a pie de calle (1F) y buscad el ascensor exterior de SHIBUYA SKY. Os lleva a la entrada, en la planta 14."
+          }
+        },
+        {
+          "period": "Almuerzo",
+          "title": "Comer en Shibuya",
+          "description": "Elegid uno de los restaurantes que os recomendamos. Así no perdéis tiempo buscando mesa con los peques y evitáis los sitios pensados para turistas."
+        },
+        {
+          "period": "Tarde",
+          "title": "Meiji Jingu y su bosque",
+          "description": "Pasead con los niños por el bosque que rodea el santuario sintoísta. Id antes de las 16:00: el cierre cambia según el mes.",
+          "noteLink": {
+            "label": "Ver horario del santuario",
+            "href": "https://www.meijijingu.or.jp/en/opening/"
+          },
+          "route": {
+            "label": "Desde Shibuya en metro",
+            "legs": [
+              {
+                "line": "F",
+                "name": "Fukutoshin",
+                "direction": "dirección Ikebukuro · 1 parada",
+                "stations": "Shibuya (F16) → Meiji-jingumae (Harajuku) (F15)"
+              }
+            ]
+          },
+          "extra": {
+            "label": "Si quedan tiempo y ganas",
+            "text": "Seguid a pie por Harajuku → Cat Street → parque infantil de Jingumae 5-chōme."
+          }
+        }
       ]
     },
     footer: {
@@ -531,14 +583,66 @@ const translations = {
       ]
     },
     sample: {
-      "title": "What a day in your itinerary looks like",
-      "eyebrow": "Illustrative example · Tokyo with children",
-      "description": "A well-chosen base and enough flexibility to go at your own pace.",
-      "items": [
-        "Morning: a relaxed walk around Asakusa.",
-        "Midday: eat nearby and head back to your accommodation if it’s nap time.",
-        "Afternoon: a park in Sumida if the weather is good; an indoor option if it rains.",
-        "Logistics: directions from where you’re staying, transport options and what to book first."
+      "title": "A family day in Tokyo",
+      "eyebrow": "What a tailor-made itinerary looks like",
+      "description": "From the views over Shibuya to the forest at Meiji Jingu. Includes the stops, exits and little details that save you time along the way.",
+      "stops": [
+        {
+          "period": "Morning",
+          "title": "Shibuya Sky",
+          "time": "10:30",
+          "description": "You have tickets for the observation deck at 10:30 am. Allow a few extra minutes to find the lift.",
+          "route": {
+            "label": "About 20 min by subway",
+            "legs": [
+              {
+                "line": "E",
+                "name": "Ōedo",
+                "direction": "towards Roppongi / Shinjuku · 2 stops",
+                "stations": "Azabu-juban (E22) → Aoyama-itchome (E24)"
+              },
+              {
+                "line": "Z",
+                "name": "Hanzōmon",
+                "direction": "towards Shibuya · 2 stops",
+                "stations": "Aoyama-itchome (Z03) → Shibuya (Z01)"
+              }
+            ]
+          },
+          "detail": {
+            "label": "Finding the entrance",
+            "text": "At Shibuya, follow the signs for Shibuya Scramble Square / exit B6. Go up to street level (1F) and look for the dedicated SHIBUYA SKY lift outside. It takes you to the entrance on the 14th floor."
+          }
+        },
+        {
+          "period": "Lunch",
+          "title": "Lunch in Shibuya",
+          "description": "Pick one of our recommended restaurants to save time looking for a table with the kids and steer clear of tourist traps."
+        },
+        {
+          "period": "Afternoon",
+          "title": "Meiji Jingu and its forest",
+          "description": "Take the kids for a stroll through the forest around the Shinto shrine. Aim to get there before 4 pm, as closing times vary by month.",
+          "noteLink": {
+            "label": "Check the shrine’s opening hours",
+            "href": "https://www.meijijingu.or.jp/en/opening/"
+          },
+          "route": {
+            "label": "From Shibuya by subway",
+            "legs": [
+              {
+                "line": "F",
+                "name": "Fukutoshin",
+                "direction": "towards Ikebukuro · 1 stop",
+                "stations": "Shibuya (F16) → Meiji-jingumae (Harajuku) (F15)"
+              }
+            ]
+          },
+          "extra": {
+            "label": "If you still have time and energy",
+            "text": "Walk through Harajuku → Cat Street → Jingumae 5-chōme playground."
+          }
+        }
       ]
     },
     footer: {
@@ -806,14 +910,66 @@ const translations = {
       ]
     },
     sample: {
-      "title": "So sieht ein Tag in deinem Reiseplan aus",
-      "eyebrow": "Beispiel · Tokio mit Kindern",
-      "description": "Ein guter Ausgangspunkt und genug Freiraum für euer eigenes Tempo.",
-      "items": [
-        "Vormittags: gemütlich durch Asakusa spazieren.",
-        "Mittags: in der Nähe essen und bei Bedarf für den Mittagsschlaf zurück zur Unterkunft.",
-        "Nachmittags: bei gutem Wetter in einen Park in Sumida; bei Regen ein Plan für drinnen.",
-        "Organisation: Anfahrt ab eurer Unterkunft, Verkehrsmittel und Hinweise, was ihr zuerst buchen solltet."
+      "title": "Ein Tag in Tokio mit Kindern",
+      "eyebrow": "So sieht ein Reiseplan nach Maß aus",
+      "description": "Vom Ausblick über Shibuya bis zum Wald am Meiji Jingu. Mit Haltestellen, Ausgängen und Tipps, die euch unterwegs Zeit sparen.",
+      "stops": [
+        {
+          "period": "Vormittag",
+          "title": "Shibuya Sky",
+          "time": "10:30",
+          "description": "Eure Tickets für die Aussichtsplattform gelten für 10:30 Uhr. Plant ein paar Minuten extra ein, um den Aufzug zu finden.",
+          "route": {
+            "label": "Etwa 20 Min. mit der U-Bahn",
+            "legs": [
+              {
+                "line": "E",
+                "name": "Ōedo",
+                "direction": "Richtung Roppongi / Shinjuku · 2 Stationen",
+                "stations": "Azabu-juban (E22) → Aoyama-itchome (E24)"
+              },
+              {
+                "line": "Z",
+                "name": "Hanzōmon",
+                "direction": "Richtung Shibuya · 2 Stationen",
+                "stations": "Aoyama-itchome (Z03) → Shibuya (Z01)"
+              }
+            ]
+          },
+          "detail": {
+            "label": "So findet ihr den Eingang",
+            "text": "Folgt in Shibuya den Schildern zu Shibuya Scramble Square / Ausgang B6. Geht hoch auf die Straßenebene (1F) und sucht draußen den eigenen Aufzug für SHIBUYA SKY. Er bringt euch zum Eingang im 14. Stock."
+          }
+        },
+        {
+          "period": "Mittag",
+          "title": "Mittagessen in Shibuya",
+          "description": "Wählt eines der Restaurants aus unserer Empfehlungsliste. So müsst ihr mit den Kindern nicht lange suchen und vermeidet Touristenfallen."
+        },
+        {
+          "period": "Nachmittag",
+          "title": "Meiji Jingu und sein Wald",
+          "description": "Spaziert mit den Kindern durch den Wald rund um den Shintō-Schrein. Seid am besten vor 16 Uhr dort: Die Schließzeit hängt vom Monat ab.",
+          "noteLink": {
+            "label": "Öffnungszeiten des Schreins",
+            "href": "https://www.meijijingu.or.jp/en/opening/"
+          },
+          "route": {
+            "label": "Ab Shibuya mit der U-Bahn",
+            "legs": [
+              {
+                "line": "F",
+                "name": "Fukutoshin",
+                "direction": "Richtung Ikebukuro · 1 Station",
+                "stations": "Shibuya (F16) → Meiji-jingumae (Harajuku) (F15)"
+              }
+            ]
+          },
+          "extra": {
+            "label": "Wenn ihr noch Zeit und Energie habt",
+            "text": "Geht zu Fuß weiter: Harajuku → Cat Street → Spielplatz Jingumae 5-chōme."
+          }
+        }
       ]
     },
     footer: {

@@ -31,6 +31,16 @@ test('planning, pricing, FAQs, forms and structured data stay aligned across all
       assert.ok(t.process.steps.every(step => planning.includes(step.title)));
       assert.ok(planning.includes(t.process.youDoTitle));
       assert.ok(example.includes(t.sample.eyebrow));
+      assert.equal(t.sample.stops.length, 3);
+      assert.ok(t.sample.stops.every(stop => example.includes(stop.title)));
+      assert.ok(example.indexOf('Shibuya Sky') < example.indexOf(t.sample.stops[1].title));
+      assert.ok(example.indexOf(t.sample.stops[1].title) < example.indexOf(t.sample.stops[2].title));
+      assert.match(example, /<time dateTime="10:30"/i);
+      for (const reference of ['E22', 'E24', 'Z03', 'Z01', 'B6', '1F', 'F16', 'F15', 'Cat Street']) {
+        assert.ok(example.includes(reference), `missing ${reference} in ${language}`);
+      }
+      assert.match(example, /https:\/\/www\.meijijingu\.or\.jp\/en\/opening\//);
+
       assert.ok(services.includes(t.services.consulting.highlight));
       assert.ok(services.includes(t.services.consulting.weekendOffer));
       assert.ok(faq.includes(t.faq.q9));
