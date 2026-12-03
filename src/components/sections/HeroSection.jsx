@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowRight } from 'lucide-react';
-import japanPhoto from '../../assets/images/about-us/aboutUs-Japan.jpg';
+import thailandPhoto from '../../assets/images/about-us/aboutUs-talandia.jpg';
 
 export default function HeroSection({ t, onContactClick }) {
   return (
@@ -22,7 +22,7 @@ export default function HeroSection({ t, onContactClick }) {
           </div>
         </div>
         <figure className="overflow-hidden rounded-3xl bg-emerald-100">
-          <img src={japanPhoto} alt={t.heroPhoto} fetchpriority="high" className="aspect-[4/3] w-full object-cover" />
+          <img src={thailandPhoto} alt={t.heroPhoto} fetchpriority="high" className="aspect-[4/3] w-full object-cover" />
           <figcaption className="px-4 py-2 text-sm text-emerald-950">{t.heroPhoto}</figcaption>
         </figure>
       </div>

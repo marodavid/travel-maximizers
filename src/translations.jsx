@@ -1,7 +1,7 @@
 const translations = {
   es: {
     loading: "Cargando…",
-    heroPhoto: "Laura y David en Japón",
+    heroPhoto: "Laura y David en un barco en Tailandia",
     nav: {
       home: 'Inicio',
       services: 'Servicios',
@@ -334,7 +334,7 @@ const translations = {
   },
   en: {
     loading: "Loading…",
-    heroPhoto: "Laura and David in Japan",
+    heroPhoto: "Laura and David on a boat in Thailand",
     nav: {
       home: 'Home',
       services: 'Services',
@@ -662,7 +662,7 @@ const translations = {
   },
   de: {
     loading: "Wird geladen…",
-    heroPhoto: "Laura und David in Japan",
+    heroPhoto: "Laura und David auf einem Boot in Thailand",
     nav: {
       home: 'Startseite',
       services: 'Dienstleistungen',
