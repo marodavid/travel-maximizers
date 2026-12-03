@@ -139,6 +139,9 @@ export default function ServicesSection({ t, onContactClick }) {
                 <p className="text-xs bg-white/20 inline-block px-3 py-1 rounded-full">
                   {t.services.consulting.highlight}
                 </p>
+                <p className="mt-2 text-sm font-semibold text-white">
+                  {t.services.consulting.weekendOffer}
+                </p>
               </div>
 
               {/* Description */}
