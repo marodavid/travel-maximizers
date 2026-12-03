@@ -23,7 +23,7 @@ import { trackFAQClick } from '../../utils/analytics';
  * @param {Object} props.t - Traducciones del idioma actual desde translations.jsx
  */
 export default function FAQSection({ t, onContactClick }) {
-  const [openIndex, setOpenIndex] = useState(null);
+  const [openIndex, setOpenIndex] = useState(0);
 
   const toggleFAQ = (index) => {
     // Track FAQ clicks (si está abriendo, no cerrando)
@@ -94,7 +94,7 @@ export default function FAQSection({ t, onContactClick }) {
                   id={`faq-answer-${index}`}
                   className="px-5 sm:px-6 pb-4 sm:pb-5 pt-0"
                 >
-                  <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                  <p className="whitespace-pre-line text-sm sm:text-base text-gray-700 leading-relaxed">
                     {faq.answer}
                   </p>
                 </div>

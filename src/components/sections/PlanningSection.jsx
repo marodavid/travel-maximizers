@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Compass } from 'lucide-react';
+import { ArrowRight, Check, Compass, MessageCircle } from 'lucide-react';
 
 export default function PlanningSection({ t }) {
   const { process } = t;
@@ -27,6 +27,13 @@ export default function PlanningSection({ t }) {
             </div>
           ))}
         </div>
+        <aside className="mt-4 flex items-start gap-3 rounded-xl bg-emerald-50 p-5">
+          <MessageCircle aria-hidden="true" className="mt-1 shrink-0 text-emerald-800" size={20} />
+          <div>
+            <h3 className="font-bold text-gray-900">{process.supportTitle}</h3>
+            <p className="mt-1 text-sm leading-relaxed text-gray-700">{process.support}</p>
+          </div>
+        </aside>
       </div>
     </section>
   );

@@ -68,7 +68,8 @@ const translations = {
           "Comparativa de vuelos e itinerario base",
           "Selección de alojamientos según tu ruta y presupuesto",
           "Actividades por día, excursiones y cómo llegar",
-          "Guía práctica del destino y lista de reservas prioritarias"
+          "Guía práctica del destino y lista de reservas prioritarias",
+          "Acompañamiento por WhatsApp durante el viaje"
         ],
         "cta": "Cuéntanos tu viaje",
         "highlight": "Ejemplo: 10 noches = 300 € / 350 USD de planificación. Vuelos, hoteles y actividades se pagan aparte.",
@@ -178,8 +179,10 @@ const translations = {
     faq: {
       "title": "Preguntas frecuentes",
       "subtitle": "Lo que conviene saber antes de dar el primer paso.",
+      "q0": "¿Qué ventajas tiene contratarnos?",
+      "a0": "Hemos estado allí y compartimos lo que aprendimos. Te ahorramos horas de búsqueda, encontramos mejores opciones de vuelos y hoteles y te enseñamos planes que quizá no descubrirías por tu cuenta, con enlaces para reservar.\n\nMás fácil y, a igualdad de condiciones, más barato: es nuestra garantía. Si un vuelo cuesta 200 € menos por persona, ahorráis 400 € por pareja: suficiente para cubrir la planificación de 12 noches al precio actual. Y 20 € menos por noche de hotel son 240 € en 12 noches. Tú viajas con la tranquilidad de tener a alguien de confianza al otro lado.",
       "q1": "¿Qué incluye cada servicio?",
-      "a1": "La asesoría es una sesión de 60 minutos para revisar tu plan y aclarar dudas. El itinerario a medida añade la comparativa de vuelos, la ruta, recomendaciones de alojamiento, actividades día a día y la guía final.",
+      "a1": "La asesoría es una sesión de 60 minutos para revisar tu plan y aclarar dudas. El itinerario a medida añade la comparativa de vuelos, la ruta, recomendaciones de alojamiento, actividades día a día, la guía final y acompañamiento por WhatsApp durante el viaje.",
       "q2": "¿Cuánto cuesta?",
       "a2": "La asesoría tiene un precio por sesión y el itinerario a medida se calcula por noche de viaje. En Servicios puedes ver las tarifas y un ejemplo. Pagas por la planificación; los servicios del viaje se contratan aparte.",
       "q3": "¿Para qué destinos podéis ayudarme?",
@@ -222,6 +225,8 @@ const translations = {
       errorMessage: "No se pudo enviar la solicitud. Inténtalo otra vez o escríbenos a travelmaximizers@gmail.com.",
     },
     process: {
+      "supportTitle": "También estamos ahí durante el viaje",
+      "support": "Con la planificación completa, escríbenos por WhatsApp si surge una duda o un imprevisto. Somos ese amigo que te acompaña cuando lo necesitas.",
       "title": "Cómo preparamos tu viaje",
       "subtitle": "Un paso cada vez. Sabes qué vas a recibir y qué tienes que decidir antes de pasar al siguiente.",
       "weDoTitle": "Lo que hacemos nosotros",
@@ -340,7 +345,8 @@ const translations = {
           "Flight comparison and draft itinerary",
           "Accommodation shortlist based on your route and budget",
           "Day-by-day activities, excursions and directions",
-          "Practical destination guide and a prioritised booking checklist"
+          "Practical destination guide and a prioritised booking checklist",
+          "WhatsApp support while you travel"
         ],
         "cta": "Tell us about your trip",
         "highlight": "Example: 10 nights = $350 USD / €300 for planning. Flights, hotels and activities are paid separately.",
@@ -445,8 +451,10 @@ const translations = {
     faq: {
       "title": "Frequently asked questions",
       "subtitle": "What to know before taking the first step.",
+      "q0": "Why plan your trip with us?",
+      "a0": "We’ve been there and share what we learned. We save you hours of research, find better flight and hotel options, and show you things you might miss, with links to book them.\n\nEasier, and cheaper on a like-for-like comparison: that’s our guarantee. If a flight is €200 less per person, that’s €400 saved for two, enough to cover planning a 12-night trip at our current euro rate. And €20 less per hotel night saves €240 over 12 nights. You travel knowing there’s someone you trust on the other end.",
       "q1": "What does each service include?",
-      "a1": "The advice session is a 60-minute call to review your plan and answer questions. A tailor-made itinerary adds a flight comparison, your route, accommodation recommendations, daily activities and the final guide.",
+      "a1": "The advice session is a 60-minute call to review your plan and answer questions. A tailor-made itinerary adds a flight comparison, your route, accommodation recommendations, daily activities, the final guide and WhatsApp support while you travel.",
       "q2": "How much does it cost?",
       "a2": "The advice session has a set price and a tailor-made itinerary is priced per night of travel. See Services for prices and an example. You pay us for planning and book travel services separately.",
       "q3": "Which destinations can you help with?",
@@ -489,6 +497,8 @@ const translations = {
       errorMessage: "Your request couldn’t be sent. Please try again or email travelmaximizers@gmail.com.",
     },
     process: {
+      "supportTitle": "We’re there while you travel, too",
+      "support": "With full trip planning, message us on WhatsApp if you have a question or something unexpected comes up. Think of us as the friend you can turn to when you need us.",
       "title": "How we plan your trip",
       "subtitle": "One step at a time. You know what you’ll receive and what to decide before moving on.",
       "weDoTitle": "What we do",
@@ -607,7 +617,8 @@ const translations = {
           "Flugvergleich und erster Routenentwurf",
           "Passende Unterkünfte zu deiner Route und deinem Budget",
           "Tagesplanung mit Aktivitäten, Ausflügen und Anfahrtsinfos",
-          "Praktischer Reiseführer und Buchungscheckliste"
+          "Praktischer Reiseführer und Buchungscheckliste",
+          "Begleitung per WhatsApp während der Reise"
         ],
         "cta": "Erzähl uns von deiner Reise",
         "highlight": "Beispiel: 10 Nächte = 350 USD / 300 € für die Planung. Flüge, Hotels und Aktivitäten zahlst du separat.",
@@ -712,8 +723,10 @@ const translations = {
     faq: {
       "title": "Häufige Fragen",
       "subtitle": "Gut zu wissen vor dem ersten Schritt.",
+      "q0": "Was bringt es, mit euch zu planen?",
+      "a0": "Wir waren selbst dort und teilen, was wir gelernt haben. Du sparst dir Stunden an Recherche. Wir finden bessere Flug- und Hoteloptionen und zeigen dir Erlebnisse, die du sonst vielleicht verpassen würdest, mit Links zur Buchung.\n\nEinfacher und bei vergleichbaren Angeboten günstiger: Das ist unsere Garantie. Kostet der Flug 200 € weniger pro Person, spart ihr zu zweit 400 €: genug, um die Planung für 12 Nächte zum aktuellen Europreis zu decken. Und 20 € weniger pro Hotelnacht ergeben 240 € Ersparnis in 12 Nächten. So reist du mit dem guten Gefühl, jemanden an deiner Seite zu haben.",
       "q1": "Was ist in den beiden Angeboten enthalten?",
-      "a1": "Die Reiseberatung ist ein 60-minütiges Gespräch zu deinem Plan und deinen Fragen. Der individuelle Reiseplan umfasst zusätzlich Flugvergleich, Route, Unterkunftstipps, Tagesaktivitäten und den Reiseführer.",
+      "a1": "Die Reiseberatung ist ein 60-minütiges Gespräch zu deinem Plan und deinen Fragen. Der individuelle Reiseplan umfasst zusätzlich Flugvergleich, Route, Unterkunftstipps, Tagesaktivitäten, den Reiseführer und Begleitung per WhatsApp während der Reise.",
       "q2": "Was kostet der Service?",
       "a2": "Die Reiseberatung kostet einen Festpreis pro Gespräch, der individuelle Reiseplan wird pro Reisenacht berechnet. Unter Angebote findest du die Preise und ein Beispiel. Reiseleistungen buchst und bezahlst du separat.",
       "q3": "Bei welchen Reisezielen könnt ihr helfen?",
@@ -756,6 +769,8 @@ const translations = {
       errorMessage: "Die Anfrage konnte nicht gesendet werden. Versuch es erneut oder schreib an travelmaximizers@gmail.com.",
     },
     process: {
+      "supportTitle": "Auch unterwegs sind wir für dich da",
+      "support": "Bei der kompletten Reiseplanung kannst du uns unterwegs per WhatsApp schreiben, wenn du Fragen hast oder etwas Unvorhergesehenes passiert. Wie Freunde, die für dich da sind, wenn du sie brauchst.",
       "title": "So planen wir deine Reise",
       "subtitle": "Schritt für Schritt. Du weißt, was du bekommst und was du vor dem nächsten Schritt entscheidest.",
       "weDoTitle": "Was wir für dich tun",

@@ -32,12 +32,17 @@ test('planning, pricing, FAQs, forms and structured data stay aligned across all
       assert.ok(planning.includes(t.process.youDoTitle));
       assert.ok(example.includes(t.sample.eyebrow));
       assert.ok(services.includes(t.services.consulting.highlight));
+      assert.ok(faq.indexOf(t.faq.q0) < faq.indexOf(t.faq.q1));
       assert.ok(faq.includes(t.faq.q5));
+      assert.ok(faq.includes(t.faq.a0.split('\n\n')[0]));
+      assert.match(planning, /WhatsApp/);
+      assert.match(services, /WhatsApp/);
+      assert.equal(t.services.advisory.summaryFeatures.some(feature => feature.includes('WhatsApp')), false);
       assert.ok(intro.includes(t.form.title) && intro.includes(t.form.submit));
       assert.ok(advisory.includes(t.form.advisoryTitle) && advisory.includes(t.form.advisorySubmit));
       assert.equal(schema['@graph'][0]['@type'], 'Organization');
-      assert.equal(schema['@graph'].at(-1).mainEntity.length, 8);
-      assert.equal(schema['@graph'].at(-1).mainEntity[4].acceptedAnswer.text, t.faq.a5);
+      assert.equal(schema['@graph'].at(-1).mainEntity.length, 9);
+      assert.equal(schema['@graph'].at(-1).mainEntity[5].acceptedAnswer.text, t.faq.a5);
     }
   } finally {
     await vite.close();

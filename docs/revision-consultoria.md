@@ -20,10 +20,11 @@ ni se encarga de los pagos, cambios o cancelaciones de terceros.
   El precio de planificación se distingue del de vuelos, alojamiento y actividades.
 - Ejemplo ilustrativo de un día en Tokio con niños, sin datos de clientes.
 - Una presentación más personal de Laura y David, conservando el resto de destinos.
+- La planificación completa incluye acompañamiento por WhatsApp durante el viaje.
+- La primera FAQ resume experiencia, ahorro de tiempo y dos ejemplos ilustrativos de ahorro.
 - Consultas gratuitas y asesorías pagadas tienen formularios con textos distintos,
   sin cambiar el proveedor de correo. El mensaje de confirmación no promete una cita.
-- Eliminadas las promesas de reservas, soporte 24/7, ahorro garantizado y cambios
-  ilimitados del texto visible. Los datos estructurados reflejan una consultoría, sin
+- Eliminadas las promesas de reservas, soporte 24/7 y cambios ilimitados del texto visible. Los datos estructurados reflejan una consultoría, sin
   una tarifa ni valoraciones que no estén respaldadas por la página.
 - Revisión de portada, navegación, servicios, FAQ, pie y metadatos en ES, EN y DE.
   Las rutas de idioma se pueden abrir directamente.
@@ -33,8 +34,7 @@ ni se encarga de los pagos, cambios o cancelaciones de terceros.
 1. Confirmar las tarifas de asesoría por mercado. Esta rama no cambia importes:
    ES y EN muestran el equivalente a 40 € / 45 USD; DE conserva 45 € / 49 USD.
    El itinerario mantiene 30 € / 35 USD por noche. Validar que la diferencia sea intencional.
-2. Acordar por escrito plazos, número de revisiones, forma de cobro y hasta dónde
-   llega el soporte. Esta rama no introduce compromisos nuevos en esos puntos.
+2. Dejar claras las condiciones de la garantía de ahorro antes de publicarla: qué precios equivalentes se comparan, en qué momento y qué ocurre si no hay ahorro. Los importes de la FAQ son ejemplos, no precios ni resultados prometidos. Acordar también plazos, revisiones y horario de atención por WhatsApp, sin prometer atención 24/7.
 3. Probar un envío real de cada formulario con un correo de prueba autorizado.
 4. Si se publican muestras reales o testimonios, obtener permisos y quitar datos
    personales. El ejemplo que ya está incorporado es ilustrativo.

@@ -1,6 +1,6 @@
 export function getFaqs(faq) {
-  return Array.from({ length: 8 }, (_, index) => ({
-    question: faq?.['q' + (index + 1)],
-    answer: faq?.['a' + (index + 1)]
+  return Array.from({ length: 9 }, (_, index) => ({
+    question: faq?.['q' + index],
+    answer: faq?.['a' + index]
   })).filter(({ question, answer }) => question?.trim() && answer?.trim());
 }
