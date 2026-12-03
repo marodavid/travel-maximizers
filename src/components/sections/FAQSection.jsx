@@ -1,3 +1,4 @@
+import { getFaqs } from '../../utils/faq';
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { trackFAQClick } from '../../utils/analytics';
@@ -21,8 +22,8 @@ import { trackFAQClick } from '../../utils/analytics';
  * @param {Object} props
  * @param {Object} props.t - Traducciones del idioma actual desde translations.jsx
  */
-export default function FAQSection({ t }) {
-  const [openIndex, setOpenIndex] = useState(null);
+export default function FAQSection({ t, onContactClick }) {
+  const [openIndex, setOpenIndex] = useState(0);
 
   const toggleFAQ = (index) => {
     // Track FAQ clicks (si está abriendo, no cerrando)
@@ -34,51 +35,7 @@ export default function FAQSection({ t }) {
     setOpenIndex(openIndex === index ? null : index);
   };
 
-  // FAQs optimizadas para SEO con keywords long-tail
-  // Todas las preguntas y respuestas vienen de translations.jsx
-  const allFaqs = [
-    {
-      question: t.faq?.q1,
-      answer: t.faq?.a1
-    },
-    // {
-    //   question: t.faq?.q2,
-    //   answer: t.faq?.a2
-    // },
-    {
-      question: t.faq?.q3,
-      answer: t.faq?.a3
-    },
-    // {
-    //   question: t.faq?.q4,
-    //   answer: t.faq?.a4
-    // },
-    // {
-    //   question: t.faq?.q5,
-    //   answer: t.faq?.a5
-    // },
-    {
-      question: t.faq?.q6,
-      answer: t.faq?.a6
-    },
-    {
-      question: t.faq?.q7,
-      answer: t.faq?.a7
-    },
-    {
-      question: t.faq?.q8,
-      answer: t.faq?.a8
-    }
-  ];
-
-  // ✅ CRÍTICO: Filtrar FAQs para eliminar las que tienen undefined/null
-  // Esto previene el error "Missing field 'acceptedAnswer'"
-  const faqs = allFaqs.filter(faq => 
-    faq.question && 
-    faq.answer && 
-    faq.question.trim() !== '' && 
-    faq.answer.trim() !== ''
-  );
+  const faqs = getFaqs(t.faq);
 
   // Si no hay FAQs válidas, no renderizar la sección
   if (faqs.length === 0) {
@@ -88,7 +45,7 @@ export default function FAQSection({ t }) {
   return (
     <section 
       id="faq"
-      className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-white to-gray-50"
+      className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-white to-gray-50"
       aria-labelledby="faq-heading"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -137,7 +94,7 @@ export default function FAQSection({ t }) {
                   id={`faq-answer-${index}`}
                   className="px-5 sm:px-6 pb-4 sm:pb-5 pt-0"
                 >
-                  <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                  <p className="whitespace-pre-line text-sm sm:text-base text-gray-700 leading-relaxed">
                     {faq.answer}
                   </p>
                 </div>
@@ -149,14 +106,15 @@ export default function FAQSection({ t }) {
         {/* CTA */}
         <div className="mt-10 sm:mt-12 text-center">
           <p className="text-base sm:text-lg text-gray-600 mb-4">
-            {t.faq?.ctaText}
+            {t.services.ctaSection.title}
           </p>
-          <a
-            href="#contacto"
+          <button
+            type="button"
+            onClick={onContactClick}
             className="inline-flex items-center bg-gradient-to-r from-emerald-600 to-teal-700 text-white px-6 sm:px-8 py-3 rounded-full font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all text-sm sm:text-base"
           >
-            {t.faq?.ctaButton}
-          </a>
+            {t.hero.cta1}
+          </button>
         </div>
       </div>
     </section>

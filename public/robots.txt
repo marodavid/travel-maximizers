@@ -14,7 +14,7 @@ Disallow: /*?*filter=
 # Crawl-delay: 1
 
 # Sitemap location
-Sitemap: https://travelmaximizers.com/sitemap.xml
+Sitemap: https://www.travelmaximizers.com/sitemap.xml
 
 # Google-specific rules
 User-agent: Googlebot

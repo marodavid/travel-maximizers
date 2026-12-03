@@ -16,57 +16,30 @@ import HeroSection from './sections/HeroSection';
 
 // Non-Critical Sections (Lazy loading - Below the fold)
 const AboutSection = lazy(() => import('./sections/AboutSection'));
-const VideoSection = lazy(() => import('./sections/VideoSection'));
+const PlanningSection = lazy(() => import('./sections/PlanningSection'));
+const SampleItinerary = lazy(() => import('./sections/PlanningSection').then(module => ({ default: module.SampleItinerary })));
 const ServicesSection = lazy(() => import('./sections/ServicesSection'));
 const DestinationsSection = lazy(() => import('./sections/DestinationsSection'));
-const TestimonialsSection = lazy(() => import('./sections/TestimonialsSection'));
 const FAQSection = lazy(() => import('./sections/FAQSection'));
 const CTASection = lazy(() => import('./sections/CTASection'));
 
-/**
- * TravelMaximizers - Componente Principal (Orquestador)
- * 
- * Arquitectura:
- * - Componentes modulares separados por responsabilidad
- * - Lazy loading para secciones no críticas
- * - Estado global mínimo (language, form)
- * - SEO optimizado profesional (20+ años experiencia)
- * - Performance optimizado con code splitting
- * 
- * SEO Features Implementados:
- * ✅ Meta tags completos (Title, Description, Keywords)
- * ✅ Open Graph & Twitter Cards
- * ✅ Canonical URLs & hreflang tags (multi-idioma)
- * ✅ Schema.org JSON-LD (Organization, Service, Review, FAQ, BreadcrumbList)
- * ✅ Semantic HTML structure (header, main, footer, section, article)
- * ✅ H1 único optimizado con keywords
- * ✅ FAQ Section para Featured Snippets
- * ✅ Lazy loading de secciones below-the-fold
- * ✅ Sitemap.xml & robots.txt
- * ✅ Mobile-first & Core Web Vitals optimized
- * ✅ Alt text descriptivo en todas las imágenes
- * ✅ Internal linking structure
- * ✅ Performance optimization (preconnect, dns-prefetch)
- * 
- * Expected SEO Results:
- * - Lighthouse SEO Score: 95-100
- * - Page Speed: 90+
- * - Featured Snippets eligibility
- * - Rich Snippets en SERPs
- * - TOP 3 positioning para keywords long-tail
- */
 export default function TravelMaximizers() {
   // Global State
-  const [language, setLanguage] = useState('es');
-  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [language, setLanguage] = useState(() => {
+    const locale = window.location.pathname.split('/')[1];
+    return locale === 'en' || locale === 'de' ? locale : 'es';
+  });
+  const [formMode, setFormMode] = useState(null);
 
   // Handlers
   const handleLanguageChange = (newLang) => {
+    const path = newLang === 'es' ? '/' : '/' + newLang;
+    window.history.replaceState(window.history.state, '', path + window.location.search + window.location.hash);
     setLanguage(newLang);
   };
 
-  const openForm = () => setIsFormOpen(true);
-  const closeForm = () => setIsFormOpen(false);
+  const openForm = (mode) => setFormMode(mode === 'advisory' ? mode : 'intro');
+  const closeForm = () => setFormMode(null);
 
   // Current translations
   const t = translations[language];
@@ -74,10 +47,7 @@ export default function TravelMaximizers() {
   return (
     <HelmetProvider>
       {/* SEO Meta Tags & Structured Data */}
-      <SEOHead
-        language={language}
-        translations={t}
-      />
+      <SEOHead language={language} />
       <SchemaOrg language={language} translations={t} />
 
 
@@ -98,29 +68,22 @@ export default function TravelMaximizers() {
           />
 
           {/* Below-the-fold sections - Lazy loaded */}
-          <Suspense fallback={<SectionLoader />}>
-            <AboutSection
-              t={t}
-              language={language}
-              onContactClick={openForm}
-            />
+          <Suspense fallback={<SectionLoader label={t.loading} />}>
+            <PlanningSection t={t} />
 
-            {/* <VideoSection t={t} /> */}
+            <ServicesSection t={t} onContactClick={openForm} />
 
-            <ServicesSection
-              t={t}
-              onContactClick={openForm}
-            />
+            <SampleItinerary t={t} />
+
+            <AboutSection t={t} language={language} onContactClick={openForm} />
 
             <DestinationsSection
               t={t}
               onContactClick={openForm}
             />
 
-            {/* <TestimonialsSection t={t} /> */}
-
             {/* FAQ Section - Critical for SEO (Featured Snippets) */}
-            <FAQSection t={t} />
+            <FAQSection t={t} onContactClick={openForm} />
 
             <CTASection
               t={t}
@@ -137,7 +100,7 @@ export default function TravelMaximizers() {
 
         {/* Contact Form Modal */}
         <ContactFormModal
-          isOpen={isFormOpen}
+          mode={formMode}
           onClose={closeForm}
           t={t}
         />
@@ -149,12 +112,12 @@ export default function TravelMaximizers() {
 /**
  * SectionLoader - Loading placeholder for lazy sections
  */
-function SectionLoader() {
+function SectionLoader({ label }) {
   return (
     <div className="flex items-center justify-center py-20">
       <div className="flex flex-col items-center gap-4">
         <div className="w-12 h-12 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin"></div>
-        <p className="text-gray-500 text-sm">Cargando...</p>
+        <p className="text-gray-500 text-sm">{label}</p>
       </div>
     </div>
   );
