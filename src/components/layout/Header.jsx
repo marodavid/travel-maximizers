@@ -47,17 +47,17 @@ export default function Header({ t, language, onLanguageChange }) {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <a href="#inicio" aria-label="Travel Maximizers - Ir a inicio">
-              <h1 className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-emerald-600 to-teal-700 bg-clip-text text-transparent">
+            <a href="#inicio" aria-label={"Travel Maximizers · " + t.nav.home}>
+              <span className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-emerald-600 to-teal-700 bg-clip-text text-transparent">
                 Travel Maximizers
-              </h1>
+              </span>
             </a>
           </div>
           
           {/* Desktop Navigation */}
           <nav 
-            className="hidden md:flex space-x-6 lg:space-x-8"
-            aria-label="Navegación principal"
+            className="hidden lg:flex gap-4 xl:gap-6"
+            aria-label={t.nav.mainLabel}
           >
             <a 
               href="#inicio" 
@@ -65,26 +65,32 @@ export default function Header({ t, language, onLanguageChange }) {
             >
               {t.nav.home}
             </a>
-            <a 
-              href="#nosotros" 
+            <a
+              href="#nosotros"
               className="text-gray-700 hover:text-emerald-600 transition-colors"
             >
               {t.nav.about}
             </a>
-            <a 
-              href="#servicios" 
+            <a
+              href="#como-funciona"
+              className="text-gray-700 hover:text-emerald-600 transition-colors"
+            >
+              {t.nav.process}
+            </a>
+            <a
+              href="#servicios"
               className="text-gray-700 hover:text-emerald-600 transition-colors"
             >
               {t.nav.services}
             </a>
-            <a 
-              href="#suggested-destinations" 
+            <a
+              href="#suggested-destinations"
               className="text-gray-700 hover:text-emerald-600 transition-colors"
             >
               {t.nav.destinations}
             </a>
-            <a 
-              href="#contacto" 
+            <a
+              href="#contacto"
               className="text-gray-700 hover:text-emerald-600 transition-colors"
             >
               {t.nav.contact}
@@ -146,11 +152,11 @@ export default function Header({ t, language, onLanguageChange }) {
             </div>
 
             {/* Mobile menu button */}
-            <div className="md:hidden">
+            <div className="lg:hidden">
               <button 
                 onClick={toggleMenu} 
                 className="text-gray-700 p-1"
-                aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+                aria-label={isMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
                 aria-expanded={isMenuOpen}
               >
                 {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -162,7 +168,7 @@ export default function Header({ t, language, onLanguageChange }) {
 
       {/* Mobile menu */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white border-t" role="navigation" aria-label="Navegación móvil">
+        <div className="lg:hidden bg-white border-t" role="navigation" aria-label={t.nav.mainLabel}>
           <div className="px-2 pt-2 pb-3 space-y-1">
             <a 
               href="#inicio" 
@@ -178,22 +184,36 @@ export default function Header({ t, language, onLanguageChange }) {
             >
               {t.nav.about}
             </a>
-            <a 
-              href="#servicios" 
-              onClick={handleMobileNavClick} 
+            <a
+              href="#como-funciona"
+              onClick={handleMobileNavClick}
+              className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
+            >
+              {t.nav.process}
+            </a>
+            <a
+              href="#servicios"
+              onClick={handleMobileNavClick}
               className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
             >
               {t.nav.services}
             </a>
-            <a 
-              href="#video" 
-              onClick={handleMobileNavClick} 
+            <a
+              href="#suggested-destinations"
+              onClick={handleMobileNavClick}
               className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
             >
-              {t.nav.video}
+              {t.nav.destinations}
             </a>
-            <a 
-              href="#contacto" 
+            <a
+              href="#faq"
+              onClick={handleMobileNavClick}
+              className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
+            >
+              {t.nav.faq}
+            </a>
+            <a
+              href="#contacto"
               onClick={handleMobileNavClick} 
               className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
             >

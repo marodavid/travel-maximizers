@@ -1,22 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 
-/**
- * ContactFormModal Component - Modal de formulario de contacto
- * 
- * Features:
- * - Form validation integrado
- * - EmailJS integration
- * - Success/error messages
- * - Accessibility (focus trap, escape key)
- * - Responsive design
- * 
- * @param {Object} props
- * @param {boolean} props.isOpen - Estado de apertura del modal
- * @param {Function} props.onClose - Callback para cerrar el modal
- * @param {Object} props.t - Traducciones del idioma actual
- */
-export default function ContactFormModal({ isOpen, onClose, t }) {
+export default function ContactFormModal({ mode, onClose, t }) {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -24,7 +9,36 @@ export default function ContactFormModal({ isOpen, onClose, t }) {
     dream: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState('');
+  const [submitState, setSubmitState] = useState(null);
+  const panel = useRef(null);
+  const closeButton = useRef(null);
+  const isAdvisory = mode === 'advisory';
+
+  useEffect(() => {
+    if (!mode) return;
+    const previouslyFocused = document.activeElement;
+    closeButton.current?.focus();
+    return () => previouslyFocused?.focus();
+  }, [mode]);
+
+  const handleKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      handleClose();
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = panel.current?.querySelectorAll('button:not(:disabled), input, textarea, a[href]');
+    if (!focusable?.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -37,7 +51,7 @@ export default function ContactFormModal({ isOpen, onClose, t }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setSubmitMessage('');
+    setSubmitState(null);
     
     try {
       // Configuración de EmailJS
@@ -50,7 +64,7 @@ export default function ContactFormModal({ isOpen, onClose, t }) {
         from_name: formData.name,
         from_email: formData.email,
         whatsapp: formData.whatsapp || 'No proporcionado',
-        dream_trip: formData.dream,
+        dream_trip: (isAdvisory ? t.form.advisoryTitle : t.form.title) + "\n\n" + formData.dream,
         to_email: 'travelmaximizers@gmail.com',
         reply_to: formData.email
       };
@@ -63,43 +77,38 @@ export default function ContactFormModal({ isOpen, onClose, t }) {
         publicKey
       );
 
-      if (response.status === 200) {
-        setSubmitMessage(t.form.successMessage);
-        setFormData({ name: '', email: '', whatsapp: '', dream: '' });
-        
-        // Cerrar el modal después de 3 segundos
-        setTimeout(() => {
-          handleClose();
-        }, 3000);
-      }
+      if (response.status !== 200) throw new Error('Unexpected request status');
+      setSubmitState('success');
+      setFormData({ name: '', email: '', whatsapp: '', dream: '' });
     } catch (error) {
       console.error('Error al enviar el formulario:', error);
-      setSubmitMessage(
-        t.form.errorMessage || 
-        'Hubo un error al enviar el formulario. Por favor, intenta nuevamente.'
-      );
+      setSubmitState('error');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   const handleClose = () => {
-    setSubmitMessage('');
+    if (isSubmitting) return;
+    setSubmitState(null);
     onClose();
   };
 
   // No renderizar si no está abierto
-  if (!isOpen) return null;
+  if (!mode) return null;
 
   return (
     <div 
       className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
       onClick={handleClose}
+      onKeyDown={handleKeyDown}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
+      aria-describedby="modal-description"
     >
       <div 
+        ref={panel}
         className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -108,16 +117,18 @@ export default function ContactFormModal({ isOpen, onClose, t }) {
           <div className="flex justify-between items-start">
             <div>
               <h3 id="modal-title" className="text-2xl font-bold mb-2">
-                {t.form.title}
+                {isAdvisory ? t.form.advisoryTitle : t.form.title}
               </h3>
-              <p className="text-emerald-100 text-sm">
-                {t.form.subtitle}
+              <p id="modal-description" className="text-emerald-100 text-sm">
+                {isAdvisory ? t.form.advisorySubtitle : t.form.subtitle}
               </p>
             </div>
             <button 
+              ref={closeButton}
+              type="button"
               onClick={handleClose}
               className="text-white hover:bg-white/20 p-2 rounded-full transition-colors"
-              aria-label="Cerrar formulario"
+              aria-label={t.form.close}
             >
               <X size={24} />
             </button>
@@ -127,12 +138,12 @@ export default function ContactFormModal({ isOpen, onClose, t }) {
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
           {/* Success/Error Message */}
-          {submitMessage && (
+          {submitState && (
             <div 
               className="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-lg"
               role="alert"
             >
-              {submitMessage}
+              {submitState === "error" ? t.form.errorMessage : isAdvisory ? t.form.advisorySuccess : t.form.successMessage}
             </div>
           )}
 
@@ -219,10 +230,10 @@ export default function ContactFormModal({ isOpen, onClose, t }) {
           <div className="flex gap-3 pt-4">
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || submitState === "success"}
               className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-700 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
             >
-              {isSubmitting ? t.form.submitting : t.form.submit}
+              {isSubmitting ? t.form.submitting : isAdvisory ? t.form.advisorySubmit : t.form.submit}
             </button>
             <button
               type="button"

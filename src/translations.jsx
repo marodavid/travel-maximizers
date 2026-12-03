@@ -1,22 +1,29 @@
 const translations = {
   es: {
+    loading: "Cargando…",
+    heroPhoto: "Laura y David en Japón",
     nav: {
       home: 'Inicio',
       services: 'Servicios',
       destinations: 'Destinos',
       faq: 'FAQ',
       // video: 'Video',
-      contact: 'Contacto'
+      contact: 'Contacto',
+      about: "Nosotros",
+      process: "Cómo funciona",
+      mainLabel: "Navegación principal",
+      openMenu: "Abrir menú",
+      closeMenu: "Cerrar menú",
     },
     about: {
       title: 'Quiénes Somos',
       subtitle: 'La historia detrás de Travel Maximizers',
-      intro: 'Somos Laura y David',
-      description1: 'Personas como tú, con trabajos de 8 horas al día, que aprovechan cada minuto libre para explorar el mundo.',
-      description2: 'Hemos recorrido más de 60 países, no solo como turistas, sino viviendo cada experiencia al máximo. Conocemos los trucos, los secretos y las mejores formas de sacar el mayor provecho a cada viaje.',
-      description3: 'Y desde hace un año, lo hacemos como familia de tres, con nuestra bebé descubriendo el mundo a nuestro lado, demostrando que tener hijos no frena la aventura, solo la transforma.',
-      description4: '¿El resultado? Una pasión desbordante por ayudar a viajeros como tú a transformar sus vacaciones limitadas en aventuras extraordinarias.',
-      cta: '¿Te ayudamos a planificar tu próximo viaje?',
+      intro: "Somos Laura y David",
+      description1: "Viajamos en pareja y en familia. Sabemos que el mismo destino pide rutas muy distintas si quieres aventura, descanso o viajar con niños pequeños.",
+      description2: "Nos gusta comparar barrios, probar trayectos y dejar margen para disfrutar, en lugar de llenar el día de paradas.",
+      description3: "Esa experiencia es la que ponemos al servicio de tu viaje. Te contamos qué elegiríamos, por qué y qué alternativas tienes.",
+      description4: "Nosotros te ayudamos a preparar el viaje. Tú decides cómo vivirlo.",
+      cta: "Solicita una llamada gratis",
       stats: {
         countries: '60+',
         countriesLabel: 'Países Visitados',
@@ -27,80 +34,54 @@ const translations = {
       }
     },
     hero: {
-      title1: 'Maximiza tus',
-      title2: 'Experiencias de Viaje',
-      tagline: 'Tu solo viaja, nosotros te lo organizamos todo a medida',
-      description: 'Consultoría personalizada para crear itinerarios únicos, optimizar presupuestos y descubrir experiencias auténticas que transformarán tu forma de viajar.',
-      cta1: 'Consulta Gratuita',
-      cta2: 'Ver Servicios'
+      "title1": "Tu viaje por libre,",
+      "title2": "con un plan a tu medida",
+      "tagline": "Como ese amigo que conoce el destino y te lleva de la mano.",
+      "description": "Somos Laura y David. Diseñamos tu ruta, comparamos vuelos y alojamientos y te explicamos qué hacer y cómo llegar. Tú eliges y reservas directamente.",
+      "cta1": "Solicita una llamada gratis",
+      "cta2": "Cómo funciona"
     },
     services: {
-      title: 'Nuestros Servicios',
-      subtitle: 'Elige la opción perfecta para maximizar tu próxima aventura',
-
-      guarantee: {
-        title: 'Nuestra Garantía',
-        description: 'Te ahorrarás más dinero y tiempo contratándonos que haciéndolo por tu cuenta. Si no quedas satisfecho, trabajaremos hasta que lo estés.'
-      },
-
-      advisory: {
-        name: 'Asesoría',
-        badge: 'Popular',
-        tagline: 'Descubre tu destino como un local',
-
-        // Pricing info
-        price: '40',
-        currency: '€',
-        priceAlt: '$45',
-        period: 'por sesión',
-
-        // Description (emocional - de basicServices)
-        description: '¿Necesitas un experto que te guíe? Agenda una sesión 1:1 con nosotros para descubrir los secretos de tu destino y tomar las mejores decisiones. ¡Maximiza tu presupuesto y vive una aventura épica e inolvidable!',
-
-        // Features para display (resumidas)
-        featuresTitle: 'Lo que incluye:',
-        summaryFeatures: [
-          'Sesión 1:1 personalizada de 60 minutos',
-          'Guía experta del destino y secretos locales',
-          'Consejos prácticos para maximizar tu presupuesto',
-          'Recomendaciones únicas y soporte por email'
+      "title": "Dos formas de ayudarte a viajar por libre",
+      "subtitle": "Elige entre resolver dudas concretas o encargarnos el diseño de tu viaje.",
+      "advisory": {
+        "name": "Asesoría de viaje",
+        "tagline": "Para revisar tu plan",
+        "description": "Si ya tienes una idea de ruta y necesitas una segunda opinión antes de reservar.",
+        "summaryFeatures": [
+          "Sesión personalizada de 60 minutos",
+          "Revisión de tu idea de viaje y tus dudas",
+          "Recomendaciones concretas sobre ruta, zonas y transporte"
         ],
-
-        cta: 'Reservar Asesoría'
+        "cta": "Solicita una asesoría",
+        "price": "40",
+        "currency": "€",
+        "priceAlt": "45 USD",
+        "period": "por sesión",
+        "featuresTitle": "Qué incluye"
       },
-
-      consulting: {
-        name: 'Consultoría',
-        badge: 'Más Completo',
-        tagline: 'Tu viaje perfecto, de principio a fin',
-
-        // Pricing info
-        price: '30',
-        currency: '€',
-        priceAlt: '$35',
-        period: 'por noche de viaje',
-        highlight: 'Ejemplo: Viaje de 10 noches = 300€ / $350',
-
-        // Description
-        description: '¡Deja que seamos tu mejor amigo organizador de viajes! Nos encargamos de vuelos, hoteles en ubicaciones premium y diseñamos un itinerario completamente personalizado. ¡Ahorra tiempo, dinero y evita el estrés con nuestra experiencia!',
-
-        // Features para display (resumidas)
-        featuresTitle: 'Todo incluido:',
-        summaryFeatures: [
-          'Búsqueda y reserva de vuelos optimizados',
-          'Hoteles premium en ubicaciones estratégicas',
-          'Itinerario personalizado completo día a día',
-          'Experiencias únicas y soporte durante el viaje',
-          'Ahorro garantizado vs. reservar por tu cuenta'
+      "consulting": {
+        "name": "Itinerario a medida",
+        "tagline": "De la primera idea al plan de cada día",
+        "description": "Diseñamos el viaje por etapas, según tus fechas, presupuesto y forma de viajar.",
+        "summaryFeatures": [
+          "Comparativa de vuelos e itinerario base",
+          "Selección de alojamientos según tu ruta y presupuesto",
+          "Actividades por día, excursiones y cómo llegar",
+          "Guía práctica del destino y lista de reservas prioritarias"
         ],
-
-        cta: 'Comenzar Consultoría'
+        "cta": "Cuéntanos tu viaje",
+        "highlight": "Ejemplo: 10 noches = 300 € / 350 USD de planificación. Vuelos, hoteles y actividades se pagan aparte.",
+        "price": "30",
+        "currency": "€",
+        "priceAlt": "35 USD",
+        "period": "por noche de viaje",
+        "featuresTitle": "Qué incluye"
       },
-
-      ctaSection: {
-        title: '¿No estás seguro de qué plan elegir?',
-        description: 'Agenda una consulta gratuita de 15 minutos y te ayudaremos a encontrar la mejor opción para tu viaje',
-        button: 'Consulta Gratuita'
+      "ctaSection": {
+        "title": "¿No sabes qué opción encaja?",
+        "description": "En una primera llamada gratis de 20–30 minutos os conocemos, hablamos del viaje y os explicamos cómo podemos ayudar.",
+        "button": "Solicita una llamada gratis"
       }
     },
     video: {
@@ -195,83 +176,126 @@ const translations = {
       role5: 'Luisa Abad',
     },
     faq: {
-      title: "Preguntas Frecuentes",
-      subtitle: "Encuentra respuestas a las preguntas más comunes sobre nuestra asesoría de viajes",
-      ctaText: "¿Tienes más preguntas? Estamos aquí para ayudarte",
-      ctaButton: "Contáctanos",
-
-      q1: "¿Qué incluye la asesoría de viajes personalizada?",
-      a1: "Nuestra asesoría de viajes personalizada incluye: recomendaciones expertas de destinos, itinerarios detallados día a día, selección de alojamientos con encanto, reserva de actividades únicas y soporte 24/7. Maximizamos tu tiempo y presupuesto para que vivas una experiencia auténtica y sin complicaciones.",
-
-      q2: "¿Cuánto cuesta contratar un asesor de viajes?",
-      a2: "Ofrecemos planes flexibles de consultoría de viajes: Asesoría de sesión única por €40/sesión y Consultoría integral desde €30/noche. Ahorrarás más en mejores hoteles y vuelos optimizados de lo que cuesta nuestra asesoría. Invertir en un experto es la mejor forma de garantizar el éxito de tu viaje.",
-
-      q3: "¿Para qué destinos ofrecen asesoría de viajes?",
-      a3: "Somos especialistas en destinos exóticos como Tailandia, Jordania, Japón, Marruecos, Colombia y el Sudeste Asiático. Con más de 60 países visitados, diseñamos itinerarios personalizados para cualquier rincón del mundo, adaptándonos a tus gustos y presupuesto.",
-
-      q4: "¿Cuánto tiempo antes debo contratar la asesoría?",
-      a4: "Recomendamos contactarnos con 2 a 6 meses de antelación. Esto nos permite asegurar disponibilidad en los mejores alojamientos premium y encontrar las tarifas aéreas más económicas para tu viaje personalizado.",
-
-      q5: "¿La asesoría incluye las reservas de vuelos y hoteles?",
-      a5: "En nuestra modalidad de Consultoría, nos encargamos de todo: búsqueda y reserva de vuelos optimizados, hoteles en ubicaciones estratégicas y actividades. Tú solo tienes que preocuparte de disfrutar. En la modalidad de Asesoría, te damos las mejores recomendaciones y tú realizas las reservas siguiendo nuestra guía experta.",
-
-      q6: "¿Qué diferencia hay entre un asesor de viajes y una agencia tradicional?",
-      a6: "A diferencia de las agencias tradicionales que venden paquetes cerrados, Travel Maximizers ofrece una planificación de viajes 100% a medida. No tenemos acuerdos con hoteles específicos, lo que nos permite recomendarte siempre lo mejor para TI. Somos viajeros expertos ayudando a otros viajeros.",
-
-      q7: "¿Puedo modificar el itinerario después de contratado?",
-      a7: "¡Claro! Tu viaje es tuyo. Durante la fase de planificación, ajustamos el itinerario tantas veces como sea necesario hasta que sea perfecto. Nuestro objetivo es que cada día de tus vacaciones sea exactamente como lo soñaste.",
-
-      q8: "¿Cómo funciona el proceso de asesoría de viajes?",
-      a8: "Es muy sencillo: 1) Solicitas una consulta gratuita inicial. 2) Analizamos tus gustos y presupuesto. 3) Diseñamos tu itinerario personalizado. 4) Te entregamos una guía detallada con todo lo necesario para maximizar tu experiencia."
+      "title": "Preguntas frecuentes",
+      "subtitle": "Lo que conviene saber antes de dar el primer paso.",
+      "q1": "¿Qué incluye cada servicio?",
+      "a1": "La asesoría es una sesión de 60 minutos para revisar tu plan y aclarar dudas. El itinerario a medida añade la comparativa de vuelos, la ruta, recomendaciones de alojamiento, actividades día a día y la guía final.",
+      "q2": "¿Cuánto cuesta?",
+      "a2": "La asesoría tiene un precio por sesión y el itinerario a medida se calcula por noche de viaje. En Servicios puedes ver las tarifas y un ejemplo. Pagas por la planificación; los servicios del viaje se contratan aparte.",
+      "q3": "¿Para qué destinos podéis ayudarme?",
+      "a3": "Japón en familia es un buen ejemplo de nuestro trabajo. También diseñamos rutas para otros destinos que conocemos. Cuéntanos dónde quieres ir y te diremos si podemos ayudarte.",
+      "q4": "¿Cuándo conviene empezar?",
+      "a4": "Cuanto antes si viajas en temporada alta o tienes fechas fijas. Si ya tienes vuelos comprados, podemos partir de esas fechas.",
+      "q5": "¿Hacéis las reservas por mí?",
+      "a5": "No. Te recomendamos qué reservar, dónde y en qué orden. Tú compras vuelos y reservas alojamientos, transporte y actividades directamente con cada proveedor.",
+      "q6": "¿Sois una agencia de viajes?",
+      "a6": "Somos una consultoría de planificación. Pagas por un plan adaptado a ti, no por un paquete de viaje. No gestionamos las compras ni las incidencias de tus reservas.",
+      "q7": "¿Podemos ajustar la ruta?",
+      "a7": "Sí, revisamos contigo la ruta antes de pasar a alojamientos y actividades. Antes de contratar te explicamos el alcance y las revisiones incluidas.",
+      "q8": "¿Qué pasa en la primera llamada?",
+      "a8": "Es gratuita y dura 20–30 minutos. Hablamos de cómo quieres viajar y te explicamos qué podemos preparar. La investigación y las recomendaciones personalizadas empiezan después de contratar."
     },
     cta: {
-      title: '¿Listo para maximizar tu próximo viaje?',
-      description: 'Agenda una consulta gratuita y descubre cómo podemos transformar tu experiencia de viaje',
-      button: 'Consulta Gratuita'
+      "title": "¿Qué viaje tienes en mente?",
+      "description": "En una primera llamada gratis de 20–30 minutos os conocemos, hablamos del viaje y os explicamos cómo podemos ayudar.",
+      "button": "Solicita una llamada gratis"
     },
     form: {
-      title: 'Solicita tu Consulta Gratuita',
-      subtitle: 'Cuéntanos sobre el viaje de tus sueños y te ayudaremos a hacerlo realidad',
+      advisoryTitle: "Solicita una asesoría de viaje",
+      advisorySubtitle: "Cuéntanos qué has preparado y qué dudas quieres resolver en la sesión de 60 minutos.",
+      advisorySubmit: "Solicitar asesoría",
+      advisorySuccess: "Gracias. Te escribiremos para acordar la sesión. Aún no hay ninguna cita confirmada.",
+      title: "Solicita tu llamada gratuita",
+      subtitle: "Cuéntanos lo básico. Te escribiremos para acordar una llamada de 20–30 minutos, sin compromiso.",
       name: 'Nombre completo',
       namePlaceholder: 'Tu nombre',
       email: 'Correo electrónico',
       emailPlaceholder: 'tu@email.com',
       whatsapp: 'WhatsApp (opcional)',
       whatsappPlaceholder: '+34 600 000 000',
-      dream: 'Cuéntanos sobre tu viaje soñado',
-      dreamPlaceholder: 'Destino deseado, fechas aproximadas, tipo de experiencias que buscas, presupuesto estimado...',
-      submit: 'Enviar Solicitud',
+      dream: "¿Qué viaje tienes en mente?",
+      dreamPlaceholder: "Destino, fechas aproximadas, quién viaja y qué ayuda necesitas. Si ya tienes vuelos, también puedes indicarlo.",
+      submit: "Solicitar llamada",
       submitting: 'Enviando...',
-      successMessage: '¡Gracias! Hemos recibido tu solicitud. Te contactaremos pronto.',
-      close: 'Cerrar'
+      successMessage: "Gracias. Te escribiremos para organizar la llamada. Aún no hay una cita confirmada.",
+      close: 'Cerrar',
+      errorMessage: "No se pudo enviar la solicitud. Inténtalo otra vez o escríbenos a travelmaximizers@gmail.com.",
+    },
+    process: {
+      "title": "Cómo preparamos tu viaje",
+      "subtitle": "Un paso cada vez. Sabes qué vas a recibir y qué tienes que decidir antes de pasar al siguiente.",
+      "weDoTitle": "Lo que hacemos nosotros",
+      "weDo": "Investigamos, comparamos y diseñamos un plan personalizado. Te explicamos por qué recomendamos cada opción, cómo reservar y qué conviene reservar primero.",
+      "youDoTitle": "Lo que haces tú",
+      "youDo": "Tú eliges y contratas con cada proveedor. No vendemos ni reservamos vuelos, alojamientos, transporte o actividades; tampoco gestionamos sus pagos, cambios o cancelaciones.",
+      "steps": [
+        {
+          "title": "Nos conocemos",
+          "description": "Primera llamada gratis de 20–30 minutos. Hablamos de fechas, presupuesto, ritmo y de lo que esperas del viaje. Te contamos cómo trabajamos."
+        },
+        {
+          "title": "Vuelos e itinerario base",
+          "description": "Una vez contratas, comparamos vuelos y trazamos una primera ruta por días, con bases, noches y trayectos. Te avisamos pronto de actividades que conviene reservar con antelación. Tú compras los vuelos y nos confirmas las fechas."
+        },
+        {
+          "title": "Alojamientos",
+          "description": "Con las fechas y la ruta confirmadas, te recomendamos zonas y alojamientos que encajen con tu presupuesto, tus traslados y con quién viajas. Tú haces las reservas."
+        },
+        {
+          "title": "Actividades y guía final",
+          "description": "Afinamos cada día con actividades, excursiones, cómo llegar y alternativas. Reunimos todo en una guía con transporte local, opciones de datos móviles, consejos prácticos y el orden de las reservas pendientes."
+        }
+      ]
+    },
+    sample: {
+      "title": "Así se ve un día en tu itinerario",
+      "eyebrow": "Ejemplo ilustrativo · Tokio en familia",
+      "description": "Una base bien elegida y un plan con margen para ir a vuestro ritmo.",
+      "items": [
+        "Mañana: paseo por Asakusa y tiempo para explorar sin prisas.",
+        "Mediodía: comer cerca y volver al alojamiento si toca siesta.",
+        "Tarde: parque en Sumida si acompaña el tiempo; un plan bajo techo si llueve.",
+        "Logística: indicaciones desde vuestro alojamiento, alternativas de transporte y qué reservar primero."
+      ]
     },
     footer: {
-      tagline: 'Tu solo viaja, nosotros te lo organizamos todo a medida',
-      description: 'Maximizamos tus experiencias de viaje con consultoría personalizada y planificación experta.',
-      servicesTitle: 'Servicios',
-      services: ['Planificación de Itinerarios', 'Gestión de Reservas', 'Asesoramiento Personalizado', 'Soporte 24/7'],
-      contactTitle: 'Contacto',
-      rights: 'Todos los derechos reservados.'
+      "tagline": "Diseñamos tu viaje. Tú haces las reservas.",
+      "description": "Somos Laura y David. Diseñamos tu ruta, comparamos vuelos y alojamientos y te explicamos qué hacer y cómo llegar. Tú eliges y reservas directamente.",
+      "servicesTitle": "Servicios",
+      "services": [
+        "Planificación de itinerarios",
+        "Comparación de vuelos y alojamientos",
+        "Guías prácticas del destino"
+      ],
+      "contactTitle": "Contacto",
+      "rights": "Todos los derechos reservados."
     }
   },
   en: {
+    loading: "Loading…",
+    heroPhoto: "Laura and David in Japan",
     nav: {
       home: 'Home',
       services: 'Services',
       destinations: 'Destinations',
       faq: 'FAQ',
       // video: 'Video',
-      // contact: 'Contact'
+      // contact: 'Contact',
+      about: "About us",
+      process: "How it works",
+      mainLabel: "Main navigation",
+      openMenu: "Open menu",
+      closeMenu: "Close menu",
     },
     about: {
       title: 'About Us',
       subtitle: 'The story behind Travel Maximizers',
-      intro: 'We are Laura and David',
-      description1: 'People just like you, with 8-hour workdays, who make the most of every free moment to explore the world.',
-      description2: 'We\'ve traveled to over 60 countries, not just as tourists, but truly living each experience to the fullest. We know the tricks, secrets, and best ways to maximize every journey.',
-      description3: 'And for the past year, we\'ve been traveling as a family of three, with our baby discovering the world alongside us, proving that having children doesn\'t end the adventure—it simply transforms it.',
-      description4: 'The result? An overflowing passion to help travelers like you transform your limited vacation time into extraordinary adventures.',
-      cta: 'Shall we help you plan your next trip?',
+      intro: "We’re Laura and David",
+      description1: "We travel as a couple and as a family. The same destination calls for very different routes if you’re after adventure, a rest or a trip with young children.",
+      description2: "We like comparing neighbourhoods, trying out routes and leaving room to enjoy the day instead of filling it with stops.",
+      description3: "That’s the experience we bring to your trip. We share what we’d choose, why, and what the alternatives are.",
+      description4: "We help you plan the trip. You decide how to make it yours.",
+      cta: "Request a free call",
       stats: {
         countries: '60+',
         countriesLabel: 'Countries Visited',
@@ -282,80 +306,54 @@ const translations = {
       }
     },
     hero: {
-      title1: 'Maximize your',
-      title2: 'Travel Experiences',
-      tagline: 'You just travel, we organize everything tailored for you',
-      description: 'Personalized consulting to create unique itineraries, optimize budgets and discover authentic experiences that will transform your way of traveling.',
-      cta1: 'Free Consultation',
-      cta2: 'View Services'
+      "title1": "Travel independently,",
+      "title2": "with a plan made for you",
+      "tagline": "Like having a friend who knows the destination show you the way.",
+      "description": "We’re Laura and David. We design your route, compare flights and places to stay, and show you what to do and how to get there. You choose and book directly.",
+      "cta1": "Request a free call",
+      "cta2": "How it works"
     },
     services: {
-      title: 'Our Services',
-      subtitle: 'Choose the perfect option to maximize your next adventure',
-
-      guarantee: {
-        title: 'Our Guarantee',
-        description: "You'll save more money and time by hiring us than doing it yourself. If you're not satisfied, we'll work until you are."
-      },
-
-      advisory: {
-        name: 'Advisory',
-        badge: 'Popular',
-        tagline: 'Discover your destination like a local',
-
-        // Pricing info
-        price: '45',
-        currency: '$',
-        priceAlt: '€40',
-        period: 'per session',
-
-        // Description (emotional - from basicServices)
-        description: 'Need an expert to guide you? Book a 1:1 session with us to uncover your destination secrets and make the smartest decisions. Maximize your budget and live an epic, unforgettable adventure!',
-
-        // Features for display (summarized)
-        featuresTitle: 'What\'s included:',
-        summaryFeatures: [
-          'Personalized 1:1 session of 60 minutes',
-          'Expert destination guide and local secrets',
-          'Practical tips to maximize your budget',
-          'Unique recommendations and email support'
+      "title": "Two ways to plan your independent trip",
+      "subtitle": "Get answers to specific questions or have us design the trip for you.",
+      "advisory": {
+        "name": "Travel advice session",
+        "tagline": "For reviewing your plans",
+        "description": "If you already have a rough route and want a second opinion before you book.",
+        "summaryFeatures": [
+          "Personalised 60-minute session",
+          "A review of your proposed route and questions",
+          "Practical recommendations on routes, areas and transport"
         ],
-
-        cta: 'Book Advisory'
+        "cta": "Request an advice session",
+        "price": "45",
+        "currency": "USD",
+        "priceAlt": "€40",
+        "period": "per session",
+        "featuresTitle": "What’s included"
       },
-
-      consulting: {
-        name: 'Consulting',
-        badge: 'Most Complete',
-        tagline: 'Your perfect trip, from start to finish',
-
-        // Pricing info
-        price: '35',
-        currency: '$',
-        priceAlt: '€30',
-        period: 'per travel night',
-        highlight: 'Example: 10-night trip = $350 / 300€',
-
-        // Description (emotional - from basicServices)
-        description: 'Let us be your ultimate travel organizer! We handle flights, hotels in premium locations, and design a completely personalized itinerary. Save time, money, and skip the stress with our expertise!',
-
-        // Features for display (summarized)
-        featuresTitle: 'All included:',
-        summaryFeatures: [
-          'Search and booking of optimized flights',
-          'Premium hotels in strategic locations',
-          'Complete personalized day-by-day itinerary',
-          'Unique experiences and support during your trip',
-          'Guaranteed savings vs. booking on your own'
+      "consulting": {
+        "name": "Tailor-made itinerary",
+        "tagline": "From the first idea to a day-by-day plan",
+        "description": "We design your trip in stages around your dates, budget and travel style.",
+        "summaryFeatures": [
+          "Flight comparison and draft itinerary",
+          "Accommodation shortlist based on your route and budget",
+          "Day-by-day activities, excursions and directions",
+          "Practical destination guide and a prioritised booking checklist"
         ],
-
-        cta: 'Start Consulting'
+        "cta": "Tell us about your trip",
+        "highlight": "Example: 10 nights = $350 USD / €300 for planning. Flights, hotels and activities are paid separately.",
+        "price": "35",
+        "currency": "USD",
+        "priceAlt": "€30",
+        "period": "per night of travel",
+        "featuresTitle": "What’s included"
       },
-
-      ctaSection: {
-        title: 'Not sure which plan to choose?',
-        description: "Schedule a free 15-minute consultation and we'll help you find the best option for your trip",
-        button: 'Free Consultation'
+      "ctaSection": {
+        "title": "Not sure which option fits?",
+        "description": "In a free 20–30 minute call, we get to know you, talk through the trip and explain how we can help.",
+        "button": "Request a free call"
       }
     },
     video: {
@@ -445,83 +443,126 @@ const translations = {
       role5: 'Luisa Abad',
     },
     faq: {
-      title: "Frequently Asked Questions",
-      subtitle: "Find answers to the most common questions about our travel advisory services",
-      ctaText: "Have more questions? We're here to help you",
-      ctaButton: "Contact Us",
-
-      q1: "What does personalized travel advisory include?",
-      a1: "Our personalized travel advisory includes: expert destination recommendations, detailed day-by-day itineraries, selection of charming accommodations, booking of unique activities, and 24/7 support. We maximize your time and budget so you can enjoy an authentic and hassle-free experience.",
-
-      q2: "How much does it cost to hire a travel advisor?",
-      a2: "We offer flexible travel consulting plans: Single session advisory for €40/session and Comprehensive consulting starting from €30/night. You will save more on better hotels and optimized flights than the cost of our advisory. Investing in an expert is the best way to guarantee the success of your trip.",
-
-      q3: "Which destinations do you provide travel advisory for?",
-      a3: "We specialize in exotic destinations such as Thailand, Jordan, Japan, Morocco, Colombia, and Southeast Asia. With over 60 countries visited, we design personalized itineraries for any corner of the world, adapting to your tastes and budget.",
-
-      q4: "How far in advance should I hire the advisory service?",
-      a4: "We recommend contacting us 2 to 6 months in advance. This allows us to ensure availability in the best premium accommodations and find the most economical airfares for your personalized trip.",
-
-      q5: "Does the advisory include flight and hotel bookings?",
-      a5: "In our Consulting mode, we take care of everything: searching and booking optimized flights, hotels in strategic locations, and activities. You only need to worry about enjoying your trip. In the Advisory mode, we give you the best recommendations and you handle the bookings following our expert guide.",
-
-      q6: "What's the difference between a travel advisor and a traditional agency?",
-      a6: "Unlike traditional agencies that sell fixed packages, Travel Maximizers offers 100% tailor-made travel planning. We don't have agreements with specific hotels, which allows us to always recommend what's best for YOU. We are expert travelers helping other travelers.",
-
-      q7: "Can I modify the itinerary after booking?",
-      a7: "Of course! Your trip is yours. During the planning phase, we adjust the itinerary as many times as necessary until it's perfect. Our goal is for every day of your vacation to be exactly as you dreamed.",
-
-      q8: "How does the travel advisory process work?",
-      a8: "It's very simple: 1) You request an initial free consultation. 2) We analyze your tastes and budget. 3) We design your personalized itinerary. 4) We provide you with a detailed guide with everything you need to maximize your experience."
+      "title": "Frequently asked questions",
+      "subtitle": "What to know before taking the first step.",
+      "q1": "What does each service include?",
+      "a1": "The advice session is a 60-minute call to review your plan and answer questions. A tailor-made itinerary adds a flight comparison, your route, accommodation recommendations, daily activities and the final guide.",
+      "q2": "How much does it cost?",
+      "a2": "The advice session has a set price and a tailor-made itinerary is priced per night of travel. See Services for prices and an example. You pay us for planning and book travel services separately.",
+      "q3": "Which destinations can you help with?",
+      "a3": "Japan with children is a good example of our work. We also plan trips to other destinations we know. Tell us where you want to go and we’ll let you know if we can help.",
+      "q4": "When should I get in touch?",
+      "a4": "The earlier the better for peak season or fixed dates. If you already have flights, we can start with those dates.",
+      "q5": "Do you book for me?",
+      "a5": "No. We recommend what to book, where and in what order. You book flights, accommodation, transport and activities directly with each provider.",
+      "q6": "Are you a travel agency?",
+      "a6": "We’re a travel planning consultancy. You pay for a plan made for you, not a travel package. We don’t manage purchases or issues with your bookings.",
+      "q7": "Can we adjust the route?",
+      "a7": "Yes, we review the route with you before moving on to accommodation and activities. Before you hire us, we explain the scope and the revisions included.",
+      "q8": "What happens on the first call?",
+      "a8": "It’s free and takes 20–30 minutes. We talk about the trip you want and explain what we can prepare. Research and personalised recommendations start after you hire us."
     },
     cta: {
-      title: 'Ready to maximize your next trip?',
-      description: 'Schedule a free consultation and discover how we can transform your travel experience',
-      button: 'Free Consultation'
+      "title": "What trip do you have in mind?",
+      "description": "In a free 20–30 minute call, we get to know you, talk through the trip and explain how we can help.",
+      "button": "Request a free call"
     },
     form: {
-      title: 'Request Your Free Consultation',
-      subtitle: 'Tell us about your dream trip and we\'ll help you make it a reality',
+      advisoryTitle: "Request a travel advice session",
+      advisorySubtitle: "Tell us what you’ve planned and what you’d like to cover in the 60-minute session.",
+      advisorySubmit: "Request an advice session",
+      advisorySuccess: "Thanks. We’ll be in touch to arrange your session. No appointment has been confirmed yet.",
+      title: "Request your free call",
+      subtitle: "Tell us the basics. We’ll get in touch to arrange a 20–30 minute call, with no obligation.",
       name: 'Full name',
       namePlaceholder: 'Your name',
       email: 'Email address',
       emailPlaceholder: 'your@email.com',
       whatsapp: 'WhatsApp (optional)',
       whatsappPlaceholder: '+1 234 567 8900',
-      dream: 'Tell us about your dream trip',
-      dreamPlaceholder: 'Desired destination, approximate dates, type of experiences you\'re looking for, estimated budget...',
-      submit: 'Submit Request',
+      dream: "What trip do you have in mind?",
+      dreamPlaceholder: "Destination, approximate dates, who’s travelling and what you need help with. Let us know if you’ve already booked flights.",
+      submit: "Request a call",
       submitting: 'Sending...',
-      successMessage: 'Thank you! We\'ve received your request. We\'ll contact you soon.',
-      close: 'Close'
+      successMessage: "Thanks. We’ll be in touch to arrange your call. No appointment has been confirmed yet.",
+      close: 'Close',
+      errorMessage: "Your request couldn’t be sent. Please try again or email travelmaximizers@gmail.com.",
+    },
+    process: {
+      "title": "How we plan your trip",
+      "subtitle": "One step at a time. You know what you’ll receive and what to decide before moving on.",
+      "weDoTitle": "What we do",
+      "weDo": "We research, compare and design a personalised plan. We explain why we recommend each option, how to book it and what to book first.",
+      "youDoTitle": "What you do",
+      "youDo": "You choose and book directly with each provider. We don’t sell or book flights, accommodation, transport or activities, or handle payments, changes or cancellations for them.",
+      "steps": [
+        {
+          "title": "We get to know you",
+          "description": "A free 20–30 minute first call. We talk about dates, budget, pace and what you want from the trip. We explain how we work."
+        },
+        {
+          "title": "Flights and draft itinerary",
+          "description": "Once you hire us, we compare flights and outline the route by day, including bases, nights and transfers. We flag activities that need booking early. You buy the flights and confirm the dates with us."
+        },
+        {
+          "title": "Accommodation",
+          "description": "Once the dates and route are confirmed, we recommend areas and places to stay based on your budget, transfers and who’s travelling. You make the bookings."
+        },
+        {
+          "title": "Activities and final guide",
+          "description": "We flesh out each day with activities, excursions, directions and alternatives. We bring it together in a guide with local transport, mobile data options, practical tips and what’s still left to book."
+        }
+      ]
+    },
+    sample: {
+      "title": "What a day in your itinerary looks like",
+      "eyebrow": "Illustrative example · Tokyo with children",
+      "description": "A well-chosen base and enough flexibility to go at your own pace.",
+      "items": [
+        "Morning: a relaxed walk around Asakusa.",
+        "Midday: eat nearby and head back to your accommodation if it’s nap time.",
+        "Afternoon: a park in Sumida if the weather is good; an indoor option if it rains.",
+        "Logistics: directions from where you’re staying, transport options and what to book first."
+      ]
     },
     footer: {
-      tagline: 'You just travel, we organize everything tailored for you',
-      description: 'We maximize your travel experiences with personalized consulting and expert planning.',
-      servicesTitle: 'Services',
-      services: ['Itinerary Planning', 'Booking Management', 'Personalized Consulting', '24/7 Support'],
-      contactTitle: 'Contact',
-      rights: 'All rights reserved.'
+      "tagline": "We design your trip. You make the bookings.",
+      "description": "We’re Laura and David. We design your route, compare flights and places to stay, and show you what to do and how to get there. You choose and book directly.",
+      "servicesTitle": "Services",
+      "services": [
+        "Itinerary planning",
+        "Flight and accommodation comparisons",
+        "Practical destination guides"
+      ],
+      "contactTitle": "Contact",
+      "rights": "All rights reserved."
     }
   },
   de: {
+    loading: "Wird geladen…",
+    heroPhoto: "Laura und David in Japan",
     nav: {
       home: 'Startseite',
       services: 'Dienstleistungen',
       destinations: 'Reiseziele',
       faq: 'FAQ',
       // video: 'Video',
-      // contact: 'Kontakt'
+      // contact: 'Kontakt',
+      about: "Über uns",
+      process: "So funktioniert’s",
+      mainLabel: "Hauptnavigation",
+      openMenu: "Menü öffnen",
+      closeMenu: "Menü schließen",
     },
     about: {
       title: 'Über Uns',
       subtitle: 'Die Geschichte hinter Travel Maximizers',
-      intro: 'Wir sind Laura und David',
-      description1: 'Menschen wie Sie, mit 8-Stunden-Arbeitstagen, die jede freie Minute nutzen, um die Welt zu erkunden.',
-      description2: 'Wir haben über 60 Länder bereist, nicht nur als Touristen, sondern jede Erfahrung in vollen Zügen gelebt. Wir kennen die Tricks, Geheimnisse und besten Wege, jede Reise zu maximieren.',
-      description3: 'Und seit einem Jahr machen wir das zu dritt, mit unserem Baby an unserer Seite, das die Welt entdeckt, und beweisen damit, dass Kinder zu haben das Abenteuer nicht stoppt, sondern es nur verwandelt.',
-      description4: 'Das Ergebnis? Eine überwältigende Leidenschaft, Reisenden wie Ihnen zu helfen, ihre begrenzte Urlaubszeit in außergewöhnliche Abenteuer zu verwandeln.',
-      cta: 'Sollen wir Ihnen bei der Planung Ihrer nächsten Reise helfen?',
+      intro: "Wir sind Laura und David",
+      description1: "Wir reisen zu zweit und als Familie. Ob Abenteuer, Erholung oder Urlaub mit kleinen Kindern: Dasselbe Reiseziel braucht je nach Reisestil eine andere Route.",
+      description2: "Wir vergleichen Stadtviertel, probieren Wege aus und lassen Zeit zum Genießen, statt den Tag voller Zwischenstopps zu packen.",
+      description3: "Diese Erfahrung bringen wir in deine Planung ein. Wir sagen dir, was wir wählen würden, warum und welche Alternativen du hast.",
+      description4: "Wir helfen dir bei der Vorbereitung. Du entscheidest, wie du reisen möchtest.",
+      cta: "Kostenloses Erstgespräch anfragen",
       stats: {
         countries: '60+',
         countriesLabel: 'Besuchte Länder',
@@ -532,80 +573,54 @@ const translations = {
       }
     },
     hero: {
-      title1: 'Maximieren Sie Ihre',
-      title2: 'Reiseerlebnisse',
-      tagline: 'Sie reisen einfach, wir organisieren alles maßgeschneidert für Sie',
-      description: 'Persönliche Beratung zur Erstellung einzigartiger Reiserouten, Optimierung von Budgets und Entdeckung authentischer Erlebnisse, die Ihre Art zu reisen transformieren werden.',
-      cta1: 'Kostenlose Beratung',
-      cta2: 'Dienstleistungen ansehen'
+      "title1": "Individuell reisen,",
+      "title2": "mit einem Plan für dich",
+      "tagline": "Wie mit Freunden, die das Reiseziel kennen und dir den Weg zeigen.",
+      "description": "Wir sind Laura und David. Wir planen deine Route, vergleichen Flüge und Unterkünfte und zeigen dir, was du erleben kannst und wie du hinkommst. Du entscheidest und buchst direkt.",
+      "cta1": "Kostenloses Erstgespräch anfragen",
+      "cta2": "So funktioniert’s"
     },
     services: {
-      title: 'Unsere Dienstleistungen',
-      subtitle: 'Wähle die perfekte Option, um dein nächstes Abenteuer zu maximieren',
-
-      guarantee: {
-        title: 'Unsere Garantie',
-        description: 'Du sparst mehr Geld und Zeit, wenn du uns beauftragst, als wenn du alles selbst machst. Wenn du nicht zufrieden bist, arbeiten wir weiter, bis du es bist.'
-      },
-
-      advisory: {
-        name: 'Beratung',
-        badge: 'Beliebt',
-        tagline: 'Entdecke dein Reiseziel wie ein Einheimischer',
-
-        // Pricing info
-        price: '49',
-        currency: '$',
-        priceAlt: '€45',
-        period: 'pro Sitzung',
-
-        // Description (emotional - from basicServices)
-        description: 'Brauchst du einen Experten, der dich führt? Buche eine 1:1-Sitzung mit uns, um die Geheimnisse deines Reiseziels zu entdecken und die klügsten Entscheidungen zu treffen. Maximiere dein Budget und erlebe ein episches, unvergessliches Abenteuer!',
-
-        // Features for display (summarized)
-        featuresTitle: 'Enthalten ist:',
-        summaryFeatures: [
-          'Personalisierte 1:1-Sitzung von 60 Minuten',
-          'Expertenwissen über das Reiseziel und lokale Geheimtipps',
-          'Praktische Tipps zur Maximierung deines Budgets',
-          'Einzigartige Empfehlungen und E-Mail-Support'
+      "title": "Zwei Wege zu deiner individuellen Reise",
+      "subtitle": "Kläre einzelne Fragen mit uns oder lass uns deine Reise planen.",
+      "advisory": {
+        "name": "Reiseberatung",
+        "tagline": "Für einen zweiten Blick auf deinen Plan",
+        "description": "Wenn du schon eine grobe Route hast und vor der Buchung eine zweite Meinung möchtest.",
+        "summaryFeatures": [
+          "Persönliches Gespräch von 60 Minuten",
+          "Gemeinsamer Blick auf deine Route und Fragen",
+          "Konkrete Tipps zu Strecken, Stadtvierteln und Verkehrsmitteln"
         ],
-
-        cta: 'Beratung buchen'
+        "cta": "Reiseberatung anfragen",
+        "price": "49",
+        "currency": "USD",
+        "priceAlt": "45 €",
+        "period": "pro Gespräch",
+        "featuresTitle": "Was enthalten ist"
       },
-
-      consulting: {
-        name: 'Reiseplanung',
-        badge: 'Am vollständigsten',
-        tagline: 'Deine perfekte Reise – von Anfang bis Ende',
-
-        // Pricing info
-        price: '35',
-        currency: '$',
-        priceAlt: '€30',
-        period: 'pro Reisennacht',
-        highlight: 'Beispiel: 10-Nächte-Reise = $350 / 300€',
-
-        // Description (emotional - from basicServices)
-        description: 'Lass uns dein ultimativer Reiseorganisator sein! Wir kümmern uns um Flüge, Hotels in Premium-Lagen und erstellen einen vollständig personalisierten Reiseplan. Spare Zeit, Geld und vermeide Stress dank unserer Expertise!',
-
-        // Features for display (summarized)
-        featuresTitle: 'Alles inklusive:',
-        summaryFeatures: [
-          'Suche und Buchung optimierter Flüge',
-          'Premium-Hotels in strategischen Lagen',
-          'Vollständig personalisierter Tagesplan',
-          'Einzigartige Erlebnisse und Unterstützung während der Reise',
-          'Garantierte Ersparnis gegenüber einer eigenen Buchung'
+      "consulting": {
+        "name": "Individueller Reiseplan",
+        "tagline": "Von der ersten Idee bis zum Tagesplan",
+        "description": "Wir planen deine Reise Schritt für Schritt nach deinen Reisedaten, deinem Budget und deinem Reisestil.",
+        "summaryFeatures": [
+          "Flugvergleich und erster Routenentwurf",
+          "Passende Unterkünfte zu deiner Route und deinem Budget",
+          "Tagesplanung mit Aktivitäten, Ausflügen und Anfahrtsinfos",
+          "Praktischer Reiseführer und Buchungscheckliste"
         ],
-
-        cta: 'Reiseplanung starten'
+        "cta": "Erzähl uns von deiner Reise",
+        "highlight": "Beispiel: 10 Nächte = 350 USD / 300 € für die Planung. Flüge, Hotels und Aktivitäten zahlst du separat.",
+        "price": "35",
+        "currency": "USD",
+        "priceAlt": "30 €",
+        "period": "pro Reisenacht",
+        "featuresTitle": "Was enthalten ist"
       },
-
-      ctaSection: {
-        title: 'Nicht sicher, welchen Plan du wählen sollst?',
-        description: 'Vereinbare eine kostenlose 15-minütige Beratung und wir helfen dir, die beste Option für deine Reise zu finden',
-        button: 'Kostenlose Beratung'
+      "ctaSection": {
+        "title": "Noch unsicher, was zu dir passt?",
+        "description": "Im kostenlosen Erstgespräch von 20–30 Minuten lernen wir dich kennen und erklären, wie wir dir helfen können.",
+        "button": "Kostenloses Erstgespräch anfragen"
       }
     },
     video: {
@@ -695,62 +710,99 @@ const translations = {
       role5: 'Luisa Abad',
     },
     faq: {
-      title: "Häufig gestellte Fragen",
-      subtitle: "Finden Sie Antworten auf die häufigsten Fragen zu unseren Reiseberatungsdiensten",
-      ctaText: "Haben Sie weitere Fragen? Wir sind hier, um Ihnen zu helfen",
-      ctaButton: "Kontaktieren Sie uns",
-
-      q1: "Was beinhaltet die personalisierte Reiseberatung?",
-      a1: "Unsere personalisierte Reiseberatung umfasst: Experten-Empfehlungen für Reiseziele, detaillierte Tagespläne, Auswahl charmanter Unterkünfte, Buchung einzigartiger Aktivitäten und 24/7-Support. Wir maximieren Ihre Zeit und Ihr Budget, damit Sie ein authentisches und stressfreies Erlebnis genießen können.",
-
-      q2: "Wie viel kostet es, einen Reiseberater zu beauftragen?",
-      a2: "Wir bieten flexible Reiseplanungsmodelle: Einzelsitzungs-Beratung für 40 €/Sitzung und umfassende Beratung ab 30 €/Nacht. Sie sparen bei besseren Hotels und optimierten Flügen mehr, als unsere Beratung kostet. In einen Experten zu investieren ist der beste Weg, um den Erfolg Ihrer Reise zu garantieren.",
-
-      q3: "Für welche Reiseziele bieten Sie Beratung an?",
-      a3: "Wir sind spezialisiert auf exotische Reiseziele wie Thailand, Jordanien, Japan, Marokko, Kolumbien und Südostasien. Mit über 60 besuchten Ländern entwerfen wir personalisierte Reiserouten für jeden Winkel der Welt, angepasst an Ihren Geschmack und Ihr Budget.",
-
-      q4: "Wie weit im Voraus sollte ich die Beratung buchen?",
-      a4: "Wir empfehlen, uns 2 bis 6 Monate im Voraus zu kontaktieren. Dies ermöglicht es uns, die Verfügbarkeit in den besten Premium-Unterkünften sicherzustellen und die günstigsten Flugtarife für Ihre personalisierte Reise zu finden.",
-
-      q5: "Beinhaltet die Beratung Flug- und Hotelbuchungen?",
-      a5: "In unserem Consulting-Modus kümmern wir uns um alles: Suche und Buchung optimierter Flüge, Hotels in strategischen Lagem und Aktivitäten. Sie müssen sich nur um das Genießen kümmern. Im Advisory-Modus geben wir Ihnen die besten Empfehlungen, und Sie nehmen die Buchungen gemäß unserem Expertenleitfaden vor.",
-
-      q6: "Was ist der Unterschied zwischen einem Reiseberater und einer traditionellen Agentur?",
-      a6: "Im Gegensatz zu traditionellen Reisebüros, die fertige Pakete verkaufen, bietet Travel Maximizers eine 100 % maßgeschneiderte Reiseplanung. Wir haben keine Verträge mit bestimmten Hotels, was es uns ermöglicht, Ihnen immer das Beste für SIE zu empfehlen. Wir sind erfahrene Reisende, die anderen Reisenden helfen.",
-
-      q7: "Kann ich die Reiseroute nach der Buchung ändern?",
-      a7: "Natürlich! Ihre Reise gehört Ihnen. Während der Planungsphase passen wir die Reiseroute so oft wie nötig an, bis sie perfekt ist. Unser Ziel ist es, dass jeder Tag Ihres Urlaubs genau so ist, wie Sie es sich erträumt haben.",
-
-      q8: "Es ist ganz einfach: 1) Sie fordern eine kostenlose Erstberatung an. 2) Wir analysieren Ihren Geschmack und Ihr Budget. 3) Wir entwerfen Ihre personalisierte Reiseroute. 4) Wir übergeben Ihnen einen detaillierten Leitfaden mit allem, was Sie brauchen, um Ihr Erlebnis zu maximieren."
+      "title": "Häufige Fragen",
+      "subtitle": "Gut zu wissen vor dem ersten Schritt.",
+      "q1": "Was ist in den beiden Angeboten enthalten?",
+      "a1": "Die Reiseberatung ist ein 60-minütiges Gespräch zu deinem Plan und deinen Fragen. Der individuelle Reiseplan umfasst zusätzlich Flugvergleich, Route, Unterkunftstipps, Tagesaktivitäten und den Reiseführer.",
+      "q2": "Was kostet der Service?",
+      "a2": "Die Reiseberatung kostet einen Festpreis pro Gespräch, der individuelle Reiseplan wird pro Reisenacht berechnet. Unter Angebote findest du die Preise und ein Beispiel. Reiseleistungen buchst und bezahlst du separat.",
+      "q3": "Bei welchen Reisezielen könnt ihr helfen?",
+      "a3": "Japan mit Kindern ist ein Beispiel für unsere Arbeit. Wir planen auch Reisen zu anderen Zielen, die wir kennen. Sag uns, wohin du willst, und wir sagen dir, ob wir helfen können.",
+      "q4": "Wann sollte ich mich melden?",
+      "a4": "Möglichst früh, wenn du in der Hauptsaison reist oder feste Daten hast. Wenn du bereits Flüge hast, planen wir mit diesen Daten.",
+      "q5": "Übernehmt ihr die Buchungen für mich?",
+      "a5": "Nein. Wir sagen dir, was du wo und in welcher Reihenfolge buchen kannst. Flüge, Unterkünfte, Verkehrsmittel und Aktivitäten buchst du direkt beim jeweiligen Anbieter.",
+      "q6": "Seid ihr ein Reisebüro?",
+      "a6": "Wir bieten Reiseplanung an. Du zahlst für deinen individuellen Plan, nicht für eine Pauschalreise. Einkäufe oder Probleme mit Buchungen übernehmen wir nicht.",
+      "q7": "Können wir die Route ändern?",
+      "a7": "Ja, wir gehen die Route mit dir durch, bevor wir Unterkünfte und Aktivitäten ausarbeiten. Vor der Beauftragung erklären wir, was enthalten ist und welche Änderungen möglich sind.",
+      "q8": "Wie läuft das erste Gespräch ab?",
+      "a8": "Es ist kostenlos und dauert 20–30 Minuten. Wir besprechen deine Wünsche und erklären, wie wir dir helfen können. Recherche und persönliche Empfehlungen beginnen nach der Beauftragung."
     },
     cta: {
-      title: 'Bereit, Ihre nächste Reise zu maximieren?',
-      description: 'Vereinbaren Sie eine kostenlose Beratung und entdecken Sie, wie wir Ihr Reiseerlebnis transformieren können',
-      button: 'Kostenlose Beratung'
+      "title": "Welche Reise hast du im Kopf?",
+      "description": "Im kostenlosen Erstgespräch von 20–30 Minuten lernen wir dich kennen und erklären, wie wir dir helfen können.",
+      "button": "Kostenloses Erstgespräch anfragen"
     },
     form: {
-      title: 'Fordern Sie Ihre Kostenlose Beratung An',
-      subtitle: 'Erzählen Sie uns von Ihrer Traumreise und wir helfen Ihnen, sie Wirklichkeit werden zu lassen',
+      advisoryTitle: "Reiseberatung anfragen",
+      advisorySubtitle: "Erzähl uns, was du geplant hast und welche Fragen wir im 60-minütigen Gespräch klären können.",
+      advisorySubmit: "Reiseberatung anfragen",
+      advisorySuccess: "Danke. Wir melden uns, um das Gespräch zu vereinbaren. Es ist noch kein Termin bestätigt.",
+      title: "Kostenloses Erstgespräch anfragen",
+      subtitle: "Erzähl uns kurz von deiner Reise. Wir melden uns für ein unverbindliches Gespräch von 20–30 Minuten.",
       name: 'Vollständiger Name',
       namePlaceholder: 'Ihr Name',
       email: 'E-Mail-Adresse',
       emailPlaceholder: 'ihre@email.de',
       whatsapp: 'WhatsApp (optional)',
       whatsappPlaceholder: '+49 123 456 7890',
-      dream: 'Erzählen Sie uns von Ihrer Traumreise',
-      dreamPlaceholder: 'Gewünschtes Reiseziel, ungefähre Daten, Art der Erlebnisse, die Sie suchen, geschätztes Budget...',
-      submit: 'Anfrage Senden',
+      dream: "Welche Reise planst du?",
+      dreamPlaceholder: "Reiseziel, ungefähre Daten, wer mitreist und wobei du Hilfe brauchst. Sag uns gern, ob du bereits Flüge hast.",
+      submit: "Gespräch anfragen",
       submitting: 'Wird gesendet...',
-      successMessage: 'Vielen Dank! Wir haben Ihre Anfrage erhalten. Wir werden Sie bald kontaktieren.',
-      close: 'Schließen'
+      successMessage: "Danke. Wir melden uns, um das Gespräch zu vereinbaren. Es ist noch kein Termin bestätigt.",
+      close: 'Schließen',
+      errorMessage: "Die Anfrage konnte nicht gesendet werden. Versuch es erneut oder schreib an travelmaximizers@gmail.com.",
+    },
+    process: {
+      "title": "So planen wir deine Reise",
+      "subtitle": "Schritt für Schritt. Du weißt, was du bekommst und was du vor dem nächsten Schritt entscheidest.",
+      "weDoTitle": "Was wir für dich tun",
+      "weDo": "Wir recherchieren, vergleichen und erstellen einen individuellen Plan. Wir erklären, warum wir etwas empfehlen, wie du es buchst und was Vorrang hat.",
+      "youDoTitle": "Was du selbst machst",
+      "youDo": "Du entscheidest und buchst direkt bei den Anbietern. Wir verkaufen oder buchen keine Flüge, Unterkünfte, Verkehrsmittel oder Aktivitäten und bearbeiten keine Zahlungen, Änderungen oder Stornierungen dafür.",
+      "steps": [
+        {
+          "title": "Wir lernen uns kennen",
+          "description": "Ein kostenloses Erstgespräch von 20–30 Minuten. Wir sprechen über Reisezeit, Budget, Tempo und deine Wünsche und erklären unsere Arbeitsweise."
+        },
+        {
+          "title": "Flüge und erster Routenplan",
+          "description": "Nach der Beauftragung vergleichen wir Flüge und skizzieren die Route nach Tagen: Aufenthaltsorte, Nächte und Wege. Auf früh zu buchende Aktivitäten weisen wir rechtzeitig hin. Du kaufst die Flüge und bestätigst uns die Reisedaten."
+        },
+        {
+          "title": "Unterkünfte",
+          "description": "Sobald Daten und Route feststehen, empfehlen wir Gegenden und Unterkünfte passend zu Budget, Reisenden und Anfahrtswegen. Du buchst selbst."
+        },
+        {
+          "title": "Aktivitäten und Reiseführer",
+          "description": "Wir ergänzen Aktivitäten, Ausflüge, Anfahrtsinfos und Alternativen für jeden Tag. Im Reiseführer findest du auch Infos zum Nahverkehr, zu mobilen Daten, praktische Tipps und eine Liste offener Buchungen."
+        }
+      ]
+    },
+    sample: {
+      "title": "So sieht ein Tag in deinem Reiseplan aus",
+      "eyebrow": "Beispiel · Tokio mit Kindern",
+      "description": "Ein guter Ausgangspunkt und genug Freiraum für euer eigenes Tempo.",
+      "items": [
+        "Vormittags: gemütlich durch Asakusa spazieren.",
+        "Mittags: in der Nähe essen und bei Bedarf für den Mittagsschlaf zurück zur Unterkunft.",
+        "Nachmittags: bei gutem Wetter in einen Park in Sumida; bei Regen ein Plan für drinnen.",
+        "Organisation: Anfahrt ab eurer Unterkunft, Verkehrsmittel und Hinweise, was ihr zuerst buchen solltet."
+      ]
     },
     footer: {
-      tagline: 'Sie reisen einfach, wir organisieren alles maßgeschneidert für Sie',
-      description: 'Wir maximieren Ihre Reiseerlebnisse mit persönlicher Beratung und Expertenplanung.',
-      servicesTitle: 'Dienstleistungen',
-      services: ['Reiseroutenplanung', 'Buchungsverwaltung', 'Persönliche Beratung', '24/7 Support'],
-      contactTitle: 'Kontakt',
-      rights: 'Alle Rechte vorbehalten.'
+      "tagline": "Wir planen deine Reise. Du buchst selbst.",
+      "description": "Wir sind Laura und David. Wir planen deine Route, vergleichen Flüge und Unterkünfte und zeigen dir, was du erleben kannst und wie du hinkommst. Du entscheidest und buchst direkt.",
+      "servicesTitle": "Angebote",
+      "services": [
+        "Individuelle Reiseplanung",
+        "Vergleich von Flügen und Unterkünften",
+        "Praktische Reiseführer"
+      ],
+      "contactTitle": "Kontakt",
+      "rights": "Alle Rechte vorbehalten."
     }
   }
 };

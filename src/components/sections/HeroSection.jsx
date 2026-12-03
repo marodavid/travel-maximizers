@@ -1,64 +1,30 @@
-/**
- * HeroSection Component - Hero principal (Above the Fold)
- * 
- * SEO Features:
- * - H1 único y prominente con keywords
- * - Descripción clara del servicio
- * - CTAs visibles y accesibles
- * - Semantic HTML
- * - Schema.org Organization ready
- * 
- * @param {Object} props
- * @param {Object} props.t - Traducciones del idioma actual
- * @param {Function} props.onContactClick - Callback para abrir formulario
- */
+import { ArrowDown, ArrowRight } from 'lucide-react';
+import japanPhoto from '../../assets/images/about-us/aboutUs-Japan.jpg';
+
 export default function HeroSection({ t, onContactClick }) {
   return (
-    <section 
-      id="inicio" 
-      className="pt-16 bg-gradient-to-br from-emerald-50 to-teal-50"
-      aria-label="Hero principal"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        <div className="text-center">
-          {/* H1 Principal - SEO Critical */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-4 sm:mb-6">
+    <section id="inicio" aria-labelledby="hero-heading" className="bg-gradient-to-br from-emerald-50 to-teal-50 pt-16">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.25fr_1fr] lg:gap-14 lg:px-8 lg:py-20">
+        <div>
+          <p className="mb-3 text-base font-semibold leading-relaxed text-emerald-800 sm:text-lg">{t.hero.tagline}</p>
+          <h1 id="hero-heading" className="text-4xl font-bold leading-tight tracking-tight text-gray-900 sm:text-5xl xl:text-6xl">
             {t.hero.title1}
-            <span className="bg-gradient-to-r from-emerald-600 to-teal-700 bg-clip-text text-transparent block">
-              {t.hero.title2}
-            </span>
+            <span className="block text-emerald-800">{t.hero.title2}</span>
           </h1>
-          
-          {/* Tagline */}
-          <div className="mb-4 sm:mb-6">
-            <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-light text-emerald-600 italic px-4">
-              "{t.hero.tagline}"
-            </p>
-          </div>
-          
-          {/* Description */}
-          <p className="text-base sm:text-lg lg:text-xl text-gray-600 mb-6 sm:mb-8 max-w-3xl mx-auto px-4">
-            {t.hero.description}
-          </p>
-          
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center px-4">
-            <button 
-              onClick={onContactClick}
-              className="bg-gradient-to-r from-emerald-600 to-teal-700 text-white px-6 sm:px-8 py-3 rounded-full font-semibold hover:shadow-lg transform hover:-translate-y-1 transition-all text-sm sm:text-base"
-              aria-label={t.hero.cta1}
-            >
-              {t.hero.cta1}
+          <p className="mt-5 max-w-xl leading-relaxed text-gray-700 sm:text-lg">{t.hero.description}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <button type="button" onClick={onContactClick} className="inline-flex items-center gap-2 rounded-full bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
+              {t.hero.cta1}<ArrowRight aria-hidden="true" size={18} />
             </button>
-            <a 
-              href="#servicios"
-              className="border-2 border-emerald-600 text-emerald-600 px-6 sm:px-8 py-3 rounded-full font-semibold hover:bg-emerald-600 hover:text-white transition-colors text-sm sm:text-base inline-block"
-              aria-label={t.hero.cta2}
-            >
-              {t.hero.cta2}
+            <a href="#como-funciona" className="inline-flex items-center gap-2 rounded-full border border-emerald-700 px-5 py-3 font-semibold text-emerald-900 hover:bg-emerald-100">
+              {t.hero.cta2}<ArrowDown aria-hidden="true" size={18} />
             </a>
           </div>
         </div>
+        <figure className="overflow-hidden rounded-3xl bg-emerald-100">
+          <img src={japanPhoto} alt={t.heroPhoto} fetchpriority="high" className="aspect-[4/3] w-full object-cover" />
+          <figcaption className="px-4 py-2 text-sm text-emerald-950">{t.heroPhoto}</figcaption>
+        </figure>
       </div>
     </section>
   );
