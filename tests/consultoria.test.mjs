@@ -42,6 +42,10 @@ test('planning, pricing, FAQs, forms and structured data stay aligned across all
       assert.match(example, /https:\/\/www\.meijijingu\.or\.jp\/en\/opening\//);
 
       assert.ok(services.includes(t.services.consulting.highlight));
+      assert.ok(services.includes(t.services.consulting.savingsMessage));
+      assert.ok(services.includes(`${t.services.consulting.highlight}</p><p `));
+      assert.match(services, /<p [^>]+data-pricing-savings="true">/);
+
       assert.ok(services.includes(t.services.consulting.weekendOffer));
       assert.ok(faq.includes(t.faq.q9));
       assert.ok(faq.indexOf(t.faq.q2) < faq.indexOf(t.faq.q9));

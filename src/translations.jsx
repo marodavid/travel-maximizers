@@ -72,7 +72,8 @@ const translations = {
           "Acompañamiento por WhatsApp durante el viaje"
         ],
         "cta": "Cuéntanos tu viaje",
-        "highlight": "Máximo de planificación: 450 € / 525 USD. Si viajas más tiempo, solo pagas 15 noches. Lo que podéis ahorrar en vuelos y hoteles puede superar con creces el precio de nuestro servicio.",
+        "highlight": "Máximo de planificación: 450 € / 525 USD. Si viajas más tiempo, solo pagas 15 noches.",
+        "savingsMessage": "Lo que ahorráis en vuelos, hoteles, actividades y sobre todo tiempo es mayor que nuestro precio",
         "weekendOffer": "Escapada de 4 días por Europa: 120 € por grupo.",
         "price": "30",
         "currency": "€",
@@ -404,7 +405,8 @@ const translations = {
           "WhatsApp support while you travel"
         ],
         "cta": "Tell us about your trip",
-        "highlight": "Planning fee capped at €450 / $525 USD. On longer trips, you only pay for 15 nights. What you save on flights and hotels could more than cover our planning fee.",
+        "highlight": "Planning fee capped at €450 / $525 USD. On longer trips, you only pay for 15 nights.",
+        "savingsMessage": "What you save on flights, hotels, activities and, above all, time is worth more than our fee.",
         "weekendOffer": "Four-day European break: €120 per group.",
         "price": "35",
         "currency": "USD",
@@ -731,7 +733,8 @@ const translations = {
           "Begleitung per WhatsApp während der Reise"
         ],
         "cta": "Erzähl uns von deiner Reise",
-        "highlight": "Die Planung kostet höchstens 450 € / 525 USD. Bei längeren Reisen zahlst du nur für 15 Nächte. Was ihr bei Flügen und Hotels sparen könnt, kann die Kosten für unsere Planung deutlich übersteigen.",
+        "highlight": "Die Planung kostet höchstens 450 € / 525 USD. Bei längeren Reisen zahlst du nur für 15 Nächte.",
+        "savingsMessage": "Was ihr bei Flügen, Hotels, Aktivitäten und vor allem an Zeit spart, ist mehr wert als unsere Planung kostet.",
         "weekendOffer": "Viertägiger Kurztrip in Europa: 120 € pro Gruppe.",
         "price": "35",
         "currency": "USD",
