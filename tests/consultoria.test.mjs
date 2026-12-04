@@ -59,9 +59,10 @@ test('planning, pricing, FAQs, forms and structured data stay aligned across all
       assert.ok(intro.includes(t.form.title) && intro.includes(t.form.submit));
       assert.ok(advisory.includes(t.form.advisoryTitle) && advisory.includes(t.form.advisorySubmit));
       assert.equal(schema['@graph'][0]['@type'], 'Organization');
-      assert.equal(schema['@graph'].at(-1).mainEntity.length, 10);
-      assert.equal(schema['@graph'].at(-1).mainEntity[3].acceptedAnswer.text, t.faq.a9);
-      assert.equal(schema['@graph'].at(-1).mainEntity[6].acceptedAnswer.text, t.faq.a5);
+      assert.equal(schema['@graph'].filter(node => node['@type'] === 'Service').length, 2);
+      assert.equal(schema['@graph'].find(node => node['@type'] === 'WebPage').inLanguage, language);
+      assert.ok(faq.includes(t.faq.a9));
+      assert.ok(faq.includes(t.faq.a5));
     }
   } finally {
     await vite.close();

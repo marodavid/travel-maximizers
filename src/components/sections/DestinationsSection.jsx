@@ -1,3 +1,5 @@
+const images = import.meta.glob("../../assets/images/destinations/*.jpg", { eager: true, import: "default" });
+
 /**
  * DestinationsSection Component - Destinos sugeridos con flip cards
  * 
@@ -31,11 +33,6 @@ export default function DestinationsSection({ t, onContactClick }) {
     "mundo",
   ];
 
-  // ✅ Función helper para obtener imagen de Vite
-  const getImageUrl = (key) => {
-    return new URL(`../../assets/images/destinations/${key}.jpg`, import.meta.url).href;
-  };
-
   return (
     <section
       id="suggested-destinations"
@@ -64,8 +61,7 @@ export default function DestinationsSection({ t, onContactClick }) {
             const dest = t.suggestedDestinations.destinations[key];
             if (!dest) return null;
 
-            // ✅ CORRECCIÓN: Usar new URL para imports dinámicos con Vite
-            const imageUrl = getImageUrl(key);
+            const imageUrl = images[`../../assets/images/destinations/${key}.jpg`];
 
             return (
               <article
@@ -78,8 +74,8 @@ export default function DestinationsSection({ t, onContactClick }) {
                   <div className="absolute inset-0">
                     <img
                       src={imageUrl}
-                      alt={`${dest.name} - Itinerario de viaje personalizado y asesoría experta`}
-                      loading="lazy"
+                      alt=""
+                      loading="lazy" decoding="async"
                       className="h-full w-full rounded-xl object-cover shadow-lg"
                     />
                     <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-black/40 p-6">
@@ -91,12 +87,10 @@ export default function DestinationsSection({ t, onContactClick }) {
 
                   {/* Back */}
                   <div
-                    className="absolute inset-0 h-full w-full rounded-xl bg-cover bg-center p-6 text-center [transform:rotateY(180deg)] [backface-visibility:hidden]"
-                    style={{
-                      backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url(${imageUrl})`,
-                    }}
+                    className="absolute inset-0 h-full w-full overflow-hidden rounded-xl bg-emerald-950 p-6 text-center [transform:rotateY(180deg)] [backface-visibility:hidden]"
                   >
-                    <div className="flex min-h-full flex-col items-center justify-center">
+                    <img src={imageUrl} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+                    <div className="relative flex min-h-full flex-col items-center justify-center">
                       <h3 className="text-2xl font-bold font-headline text-white">
                         {dest.name}
                       </h3>
