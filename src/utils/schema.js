@@ -1,4 +1,5 @@
 import { paths, SITE } from './routes.js';
+import { japanCopy } from '../pages/japanCopy.js';
 import { metadata, socialImage } from './seo.js';
 
 export function getConsultancySchema(language, t, page = 'home') {
@@ -34,13 +35,13 @@ export function getConsultancySchema(language, t, page = 'home') {
         description,
         inLanguage: language,
         isPartOf: { '@id': siteId },
-        primaryImageOfPage: { '@type': 'ImageObject', url: SITE + socialImage },
+        ...(page === 'home' ? { primaryImageOfPage: { '@type': 'ImageObject', url: SITE + socialImage } } : {}),
       },
-      ...[t.services.advisory, t.services.consulting].map(service => ({
+      ...(page === 'home' ? [t.services.advisory, t.services.consulting] : [{ name: japanCopy[language].heading, description: japanCopy[language].support }]).map(service => ({
         '@type': 'Service',
         name: service.name,
         description: service.description,
-        url: url + '#servicios',
+        url: page === 'home' ? url + '#servicios' : url,
         provider: { '@id': organizationId },
       })),
     ],

@@ -11,7 +11,7 @@ const robotsMode = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'produc
 
 test('all sitemap URLs have full pre-rendered pages, consistent head tags and real assets', async () => {
   const sitemap = await readFile('dist/sitemap.xml', 'utf8');
-  assert.equal(tagCount(sitemap, /<url>/g), 3);
+  assert.equal(tagCount(sitemap, /<url>/g), 6);
   assert.match(await readFile('dist/robots.txt', 'utf8'), /Sitemap: https:\/\/www\.travelmaximizers\.com\/sitemap\.xml/);
   const titles = new Set();
   for (const [page, locales] of Object.entries(paths)) {
@@ -39,13 +39,17 @@ test('all sitemap URLs have full pre-rendered pages, consistent head tags and re
       assert.ok(html.includes('Shibuya Sky') && html.includes('WhatsApp'));
       assert.equal(tagCount(html, /cdn\.jsdelivr\.net.*?email\.min\.js/g), 1);
       assert.ok(!html.includes('file:///'));
-      for (const [locale, home] of Object.entries(paths.home)) {
-        assert.match(html, new RegExp(`<a[^>]+href="${escape(home)}"[^>]+hrefLang="${locale}"`, 'i'));
+      if (page === 'home') {
+        for (const [locale, home] of Object.entries(paths.home)) {
+          assert.match(html, new RegExp(`<a[^>]+href="${escape(home)}"[^>]+hrefLang="${locale}"`, 'i'));
+        }
+        assert.match(html, /id="faq-answer-1"/);
+        assert.match(html, /hidden[^>]+id="faq-answer-1"/);
+        assert.ok(html.includes('id="servicios"') && html.includes('640w'));
+        assert.ok(html.includes(`href="${paths.japan[language]}"`));
+      } else {
+        assert.ok(html.includes(`href="${paths.home[language]}#servicios"`));
       }
-      assert.match(html, /id="faq-answer-1"/);
-      assert.match(html, /hidden[^>]+id="faq-answer-1"/);
-      assert.ok(html.includes('id="servicios"') && html.includes('640w'));
-      assert.ok(!html.includes('japon-en-familia') && !html.includes('japan-with-kids'));
       const localAssets = [...html.matchAll(/(?:src|href)="(\/(?:assets|images)\/[^"]+)"/g)].map(match => match[1]);
       const allAssets = new Set([...localAssets, '/images/travel-maximizers-social.jpg', '/images/laura-david-tailandia-1200.webp']);
       for (const asset of allAssets) await access(join('dist', asset));

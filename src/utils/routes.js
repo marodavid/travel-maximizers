@@ -7,6 +7,7 @@ export const languages = [
 
 export const paths = {
   home: { es: '/', en: '/en', de: '/de' },
+  japan: { es: '/japon-en-familia', en: '/en/japan-with-kids', de: '/de/japan-mit-kindern' },
 };
 
 export function alternates(page) {
