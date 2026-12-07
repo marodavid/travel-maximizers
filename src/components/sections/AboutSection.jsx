@@ -164,8 +164,8 @@ export default function AboutSection({ t, language = 'es', onContactClick }) {
                   src={photos[currentPhotoIndex].src}
                   alt={photos[currentPhotoIndex].alt}
                   className="w-full h-full object-cover transition-opacity duration-500"
-                  loading="lazy"
-                  decoding="async"
+                  loading={currentPhotoIndex === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={currentPhotoIndex === 0 ? 'high' : 'auto'}
                 />
               </div>
               

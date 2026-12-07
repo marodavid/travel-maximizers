@@ -11,7 +11,7 @@ const robotsMode = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'produc
 
 test('all sitemap URLs have full pre-rendered pages, consistent head tags and real assets', async () => {
   const sitemap = await readFile('dist/sitemap.xml', 'utf8');
-  assert.equal(tagCount(sitemap, /<url>/g), 6);
+  assert.equal(tagCount(sitemap, /<url>/g), 3);
   assert.match(await readFile('dist/robots.txt', 'utf8'), /Sitemap: https:\/\/www\.travelmaximizers\.com\/sitemap\.xml/);
   const titles = new Set();
   for (const [page, locales] of Object.entries(paths)) {
@@ -37,15 +37,15 @@ test('all sitemap URLs have full pre-rendered pages, consistent head tags and re
       const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
       assert.equal(schema['@graph'].find(item => item['@type'] === 'WebPage').url, currentUrl);
       assert.ok(html.includes('Shibuya Sky') && html.includes('WhatsApp'));
-      assert.ok(!html.includes('cdn.jsdelivr.net'));
+      assert.equal(tagCount(html, /cdn\.jsdelivr\.net.*?email\.min\.js/g), 1);
       assert.ok(!html.includes('file:///'));
-      if (page === 'home') {
-        assert.ok(html.includes(`href="${paths.japan[language]}"`));
-        assert.ok(html.includes('<details') && html.includes('id="servicios"'));
-        assert.ok(html.includes('fetchpriority="high"') && html.includes('640w'));
-      } else {
-        assert.ok(html.includes(`href="${paths.home[language]}#servicios"`));
+      for (const [locale, home] of Object.entries(paths.home)) {
+        assert.match(html, new RegExp(`<a[^>]+href="${escape(home)}"[^>]+hrefLang="${locale}"`, 'i'));
       }
+      assert.match(html, /id="faq-answer-1"/);
+      assert.match(html, /hidden[^>]+id="faq-answer-1"/);
+      assert.ok(html.includes('id="servicios"') && html.includes('640w'));
+      assert.ok(!html.includes('japon-en-familia') && !html.includes('japan-with-kids'));
       const localAssets = [...html.matchAll(/(?:src|href)="(\/(?:assets|images)\/[^"]+)"/g)].map(match => match[1]);
       const allAssets = new Set([...localAssets, '/images/travel-maximizers-social.jpg', '/images/laura-david-tailandia-1200.webp']);
       for (const asset of allAssets) await access(join('dist', asset));
@@ -62,5 +62,5 @@ test('unknown paths are not rewritten to the homepage; 404 is excluded', async (
   assert.equal(resolveRoute('/missing').page, 'notFound');
   const errorPage = await readFile('dist/404.html', 'utf8');
   assert.match(errorPage, /name="robots" content="noindex"/);
-  assert.doesNotMatch(errorPage, /rel="canonical"|type="module"/);
+  assert.doesNotMatch(errorPage, /rel="canonical"|type="module"|email\.min\.js/);
 });

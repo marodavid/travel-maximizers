@@ -29,7 +29,7 @@ try {
         .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
       const file = path === '/' ? 'dist/index.html' : `dist${path}.html`;
       await mkdir(dirname(file), { recursive: true });
-      await writeFile(file, page === 'notFound' ? html.replace(/<script\b[^>]*type="module"[^>]*><\/script>/g, '') : html);
+      await writeFile(file, page === 'notFound' ? html.replace(/<!--contact-sdk-start-->[\s\S]*?<!--contact-sdk-end-->/, '').replace(/<script\b[^>]*type="module"[^>]*><\/script>/g, '') : html);
     }
   }
 

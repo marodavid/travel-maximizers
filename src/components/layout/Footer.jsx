@@ -1,5 +1,3 @@
-import { languages, paths } from '../../utils/routes';
-
 /**
  * Footer Component - Footer global optimizado para SEO
  * 
@@ -14,7 +12,7 @@ import { languages, paths } from '../../utils/routes';
  * @param {Object} props.t - Traducciones del idioma actual
  * @param {Function} props.onContactClick - Callback para abrir formulario de contacto
  */
-export default function Footer({ t, onContactClick, language }) {
+export default function Footer({ t, onContactClick }) {
   return (
     <footer 
       id="contacto" 
@@ -107,11 +105,6 @@ export default function Footer({ t, onContactClick, language }) {
         
         {/* Copyright */}
         <div className="border-t border-gray-800 mt-6 sm:mt-8 pt-6 sm:pt-8 text-center text-gray-400 text-xs sm:text-sm">
-          <nav className="mb-3 flex justify-center gap-4" aria-label={t.nav.mainLabel}>
-            {languages.map(({ code, name }) => (
-              <a key={code} href={paths.home[code]} hrefLang={code} lang={code} aria-current={code === language ? 'page' : undefined} className="hover:text-white underline underline-offset-4">{name}</a>
-            ))}
-          </nav>
           <p>&copy; 2025 Travel Maximizers. {t.footer.rights}</p>
         </div>
       </div>

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import { loadEmailJS } from '../../utils/emailjs';
 
 export default function ContactFormModal({ mode, onClose, t }) {
   const [formData, setFormData] = useState({
@@ -71,12 +70,11 @@ export default function ContactFormModal({ mode, onClose, t }) {
       };
 
       // Enviar email usando EmailJS
-      const emailjs = await loadEmailJS();
-      const response = await emailjs.send(
+      const response = await window.emailjs.send(
         serviceID,
         templateID,
         templateParams,
-        { publicKey }
+        publicKey
       );
 
       if (response.status !== 200) throw new Error('Unexpected request status');
