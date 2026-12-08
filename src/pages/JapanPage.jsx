@@ -36,6 +36,11 @@ export default function JapanPage({ language }) {
             <button type="button" className="rounded-full bg-emerald-800 px-5 py-3 font-semibold text-white hover:bg-emerald-900" onClick={() => setFormMode('intro')}>{t.hero.cta1}</button>
             <a className="font-semibold text-emerald-800 underline underline-offset-4" href={paths.home[language] + '#servicios'}>{copy.back}</a>
           </div>
+          <div className="mt-10 flex justify-center">
+            <a href={paths.home[language]} className="rounded-full border border-emerald-800 px-5 py-3 text-center font-semibold text-emerald-800 transition-colors hover:bg-emerald-50">
+              {copy.backHome}
+            </a>
+          </div>
         </section>
       </main>
       <ContactFormModal mode={formMode} onClose={() => setFormMode(null)} t={t} />

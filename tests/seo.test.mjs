@@ -7,6 +7,7 @@ import { alternates, paths, resolveRoute, SITE } from '../src/utils/routes.js';
 const fileFor = path => path === '/' ? 'dist/index.html' : `dist${path}.html`;
 const tagCount = (html, pattern) => [...html.matchAll(pattern)].length;
 const escape = input => input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const homeLabels = {"es":"Volver a la página principal","en":"Back to the homepage","de":"Zurück zur Startseite"};
 const robotsMode = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production' ? 'index, follow, max-image-preview:large' : 'noindex, follow';
 
 test('all sitemap URLs have full pre-rendered pages, consistent head tags and real assets', async () => {
@@ -52,9 +53,16 @@ test('all sitemap URLs have full pre-rendered pages, consistent head tags and re
         assert.match(html, /id="faq-answer-1"/);
         assert.match(html, /hidden[^>]+id="faq-answer-1"/);
         assert.ok(html.includes('id="servicios"') && html.includes('640w'));
-        assert.ok(html.includes(`href="${paths.japan[language]}"`));
+        const destinationSection = html.match(/<section\b[^>]*id="suggested-destinations"[\s\S]*?<\/section>/)?.[0];
+        assert.ok(destinationSection);
+        const cards = [...destinationSection.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match => match[0]);
+        assert.equal(cards.length, 14);
+        assert.match(cards[0], /src="[^"]*\/japon-[^"]+\.jpg"/);
+        assert.ok(cards[0].includes(`href="${paths.japan[language]}"`));
+        assert.ok(cards.slice(1).every(card => card.includes('<button') && !card.includes(`href="${paths.japan[language]}"`)));
       } else {
         assert.ok(html.includes(`href="${paths.home[language]}#servicios"`));
+        assert.match(html, new RegExp(`<a href="${escape(paths.home[language])}"[^>]+>${homeLabels[language]}</a></div></section></main>`));
       }
       const localAssets = [...html.matchAll(/(?:src|href)="(\/(?:assets|images)\/[^"]+)"/g)].map(match => match[1]);
       const allAssets = new Set([...localAssets, '/images/travel-maximizers-social.jpg', '/images/laura-david-tailandia-1200.webp']);

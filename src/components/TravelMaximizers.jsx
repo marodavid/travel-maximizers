@@ -31,7 +31,7 @@ export default function TravelMaximizers({ language }) {
           <a className="font-semibold text-emerald-800 underline underline-offset-4" href={paths.japan[language]}>{japanCopy[language].homeLink}</a>
         </p>
         <AboutSection t={t} language={language} onContactClick={openForm} />
-        <DestinationsSection t={t} onContactClick={openForm} />
+        <DestinationsSection t={t} onContactClick={openForm} japanHref={paths.japan[language]} />
         <FAQSection t={t} onContactClick={openForm} />
         <CTASection t={t} onContactClick={openForm} />
       </main>

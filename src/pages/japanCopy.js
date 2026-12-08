@@ -12,7 +12,7 @@ export const japanCopy = {
     deliverable: 'Qué hacemos y qué reserváis vosotros',
     support: 'Diseñamos la ruta, comparamos vuelos y alojamientos y os damos planes por días con información práctica para moveros. Con la planificación completa, también respondemos por WhatsApp durante el viaje. Vosotros compráis y reserváis directamente con cada proveedor.',
     back: 'Ver todos los servicios',
-    variants: 'Idiomas',
+    backHome: 'Volver a la página principal',
   },
   en: {
     homeLink: 'How we plan a family trip to Japan',
@@ -27,7 +27,7 @@ export const japanCopy = {
     deliverable: 'What we plan and what you book',
     support: 'We design the route, compare flights and places to stay, and give you a day-by-day plan with practical transport tips. Full planning includes WhatsApp support during the trip. You book and pay each provider directly.',
     back: 'See all travel planning services',
-    variants: 'Languages',
+    backHome: 'Back to the homepage',
   },
   de: {
     homeLink: 'So planen wir eure Japanreise mit Kindern',
@@ -42,6 +42,6 @@ export const japanCopy = {
     deliverable: 'Was wir planen und was ihr selbst bucht',
     support: 'Wir entwerfen die Route, vergleichen Flüge und Unterkünfte und erstellen einen Tagesplan mit praktischen Verkehrstipps. Bei der Komplettplanung begleiten wir euch unterwegs per WhatsApp. Ihr bucht und bezahlt direkt bei den Anbietern.',
     back: 'Alle Leistungen ansehen',
-    variants: 'Sprachen',
+    backHome: 'Zurück zur Startseite',
   },
 };
