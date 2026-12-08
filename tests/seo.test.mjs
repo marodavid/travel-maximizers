@@ -1,0 +1,66 @@
+import { readFile, access } from 'node:fs/promises';
+import { join } from 'node:path';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { alternates, paths, resolveRoute, SITE } from '../src/utils/routes.js';
+
+const fileFor = path => path === '/' ? 'dist/index.html' : `dist${path}.html`;
+const tagCount = (html, pattern) => [...html.matchAll(pattern)].length;
+const escape = input => input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const robotsMode = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production' ? 'index, follow, max-image-preview:large' : 'noindex, follow';
+
+test('all sitemap URLs have full pre-rendered pages, consistent head tags and real assets', async () => {
+  const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+  assert.equal(tagCount(sitemap, /<url>/g), 3);
+  assert.match(await readFile('dist/robots.txt', 'utf8'), /Sitemap: https:\/\/www\.travelmaximizers\.com\/sitemap\.xml/);
+  const titles = new Set();
+  for (const [page, locales] of Object.entries(paths)) {
+    for (const [language, path] of Object.entries(locales)) {
+      const currentUrl = SITE + path;
+      const html = await readFile(fileFor(path), 'utf8');
+      assert.deepEqual(resolveRoute(path), { page, language });
+      assert.match(html, new RegExp(`<html lang="${language}">`));
+      assert.equal(tagCount(html, /<h1(?:\s|>)/g), 1);
+      const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+      assert.ok(title && !titles.has(title));
+      titles.add(title);
+      assert.equal(tagCount(html, /rel="canonical"/g), 1);
+      assert.ok(html.includes(`rel="canonical" href="${currentUrl}"`));
+      assert.ok(html.includes(`name="robots" content="${robotsMode}"`));
+      const entry = sitemap.split('<url>').find(node => node.includes(`<loc>${currentUrl}</loc>`));
+      assert.ok(entry);
+      for (const [code, alternatePath] of Object.entries(alternates(page))) {
+        assert.match(html, new RegExp(`rel="alternate" hrefLang="${code}" href="${escape(SITE + alternatePath)}"`, 'i'));
+        assert.ok(entry.includes(`hreflang="${code}" href="${SITE + alternatePath}"`));
+      }
+      assert.equal(tagCount(html, /type="application\/ld\+json"/g), 1);
+      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+      assert.equal(schema['@graph'].find(item => item['@type'] === 'WebPage').url, currentUrl);
+      assert.ok(html.includes('Shibuya Sky') && html.includes('WhatsApp'));
+      assert.equal(tagCount(html, /cdn\.jsdelivr\.net.*?email\.min\.js/g), 1);
+      assert.ok(!html.includes('file:///'));
+      for (const [locale, home] of Object.entries(paths.home)) {
+        assert.match(html, new RegExp(`<a[^>]+href="${escape(home)}"[^>]+hrefLang="${locale}"`, 'i'));
+      }
+      assert.match(html, /id="faq-answer-1"/);
+      assert.match(html, /hidden[^>]+id="faq-answer-1"/);
+      assert.ok(html.includes('id="servicios"') && html.includes('640w'));
+      assert.ok(!html.includes('japon-en-familia') && !html.includes('japan-with-kids'));
+      const localAssets = [...html.matchAll(/(?:src|href)="(\/(?:assets|images)\/[^"]+)"/g)].map(match => match[1]);
+      const allAssets = new Set([...localAssets, '/images/travel-maximizers-social.jpg', '/images/laura-david-tailandia-1200.webp']);
+      for (const asset of allAssets) await access(join('dist', asset));
+    }
+  }
+});
+
+test('unknown paths are not rewritten to the homepage; 404 is excluded', async () => {
+  const conf = JSON.parse(await readFile('vercel.json', 'utf8'));
+  assert.equal(conf.cleanUrls, true);
+  assert.equal(conf.trailingSlash, false);
+  assert.equal(conf.rewrites, undefined);
+  assert.deepEqual(conf.redirects, [{ source: '/es', destination: '/', permanent: true }]);
+  assert.equal(resolveRoute('/missing').page, 'notFound');
+  const errorPage = await readFile('dist/404.html', 'utf8');
+  assert.match(errorPage, /name="robots" content="noindex"/);
+  assert.doesNotMatch(errorPage, /rel="canonical"|type="module"|email\.min\.js/);
+});

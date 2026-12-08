@@ -2,26 +2,6 @@ import { getFaqs } from '../../utils/faq';
 import { useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { trackFAQClick } from '../../utils/analytics';
-/**
- * FAQSection Component - Preguntas Frecuentes
- * 
- * CORRECCIONES APLICADAS:
- * - ✅ Eliminado schema microdata (itemScope, itemProp) para evitar duplicación
- * - ✅ Schema.org ahora solo en SchemaOrg.jsx (JSON-LD - formato preferido por Google)
- * - ✅ Validación de FAQs para evitar undefined/null
- * - ✅ Google Analytics tracking agregado
- * 
- * Beneficios SEO:
- * - Featured Snippets eligibility (Google Position 0)
- * - "People Also Ask" optimization
- * - Aumenta tiempo en página
- * - Reduce bounce rate
- * - Long-tail keywords optimization
- * - Schema.org FAQPage (en SchemaOrg component via JSON-LD)
- * 
- * @param {Object} props
- * @param {Object} props.t - Traducciones del idioma actual desde translations.jsx
- */
 export default function FAQSection({ t, onContactClick }) {
   const [openIndex, setOpenIndex] = useState(0);
 
@@ -31,7 +11,7 @@ export default function FAQSection({ t, onContactClick }) {
       const question = faqs[index]?.question || '';
       trackFAQClick(index + 1, question);
     }
-    
+
     setOpenIndex(openIndex === index ? null : index);
   };
 
@@ -43,7 +23,7 @@ export default function FAQSection({ t, onContactClick }) {
   }
 
   return (
-    <section 
+    <section
       id="faq"
       className="scroll-mt-20 py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-white to-gray-50"
       aria-labelledby="faq-heading"
@@ -51,7 +31,7 @@ export default function FAQSection({ t, onContactClick }) {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-10 sm:mb-12">
-          <h2 
+          <h2
             id="faq-heading"
             className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-3 sm:mb-4"
           >
@@ -65,7 +45,7 @@ export default function FAQSection({ t, onContactClick }) {
         {/* FAQ Items - SIN schema microdata (evita duplicación) */}
         <div className="space-y-4">
           {faqs.map((faq, index) => (
-            <article 
+            <article
               key={index}
               className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200"
             >
@@ -75,7 +55,7 @@ export default function FAQSection({ t, onContactClick }) {
                 aria-expanded={openIndex === index}
                 aria-controls={`faq-answer-${index}`}
               >
-                <h3 
+                <h3
                   className="text-base sm:text-lg font-semibold text-gray-900 pr-4 flex-1"
                 >
                   {faq.question}
@@ -89,16 +69,15 @@ export default function FAQSection({ t, onContactClick }) {
                 </span>
               </button>
 
-              {openIndex === index && (
-                <div 
-                  id={`faq-answer-${index}`}
-                  className="px-5 sm:px-6 pb-4 sm:pb-5 pt-0"
-                >
-                  <p className="whitespace-pre-line text-sm sm:text-base text-gray-700 leading-relaxed">
-                    {faq.answer}
-                  </p>
-                </div>
-              )}
+              <div
+                hidden={openIndex !== index}
+                id={`faq-answer-${index}`}
+                className="px-5 sm:px-6 pb-4 sm:pb-5 pt-0"
+              >
+                <p className="whitespace-pre-line text-sm sm:text-base text-gray-700 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
             </article>
           ))}
         </div>

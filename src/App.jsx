@@ -1,9 +1,7 @@
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import TravelMaximizers from './components/TravelMaximizers'
+import TravelMaximizers from './components/TravelMaximizers';
+import NotFound from './pages/NotFound';
 
-function App() {
-  return <TravelMaximizers />
+export default function App({ page, language }) {
+  if (page === 'notFound') return <NotFound />;
+  return <TravelMaximizers language={language} />;
 }
-
-export default App

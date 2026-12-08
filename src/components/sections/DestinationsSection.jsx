@@ -1,3 +1,5 @@
+const images = import.meta.glob('../../assets/images/destinations/*.jpg', { eager: true, import: 'default' });
+
 /**
  * DestinationsSection Component - Destinos sugeridos con flip cards
  * 
@@ -31,11 +33,6 @@ export default function DestinationsSection({ t, onContactClick }) {
     "mundo",
   ];
 
-  // ✅ Función helper para obtener imagen de Vite
-  const getImageUrl = (key) => {
-    return new URL(`../../assets/images/destinations/${key}.jpg`, import.meta.url).href;
-  };
-
   return (
     <section
       id="suggested-destinations"
@@ -64,8 +61,7 @@ export default function DestinationsSection({ t, onContactClick }) {
             const dest = t.suggestedDestinations.destinations[key];
             if (!dest) return null;
 
-            // ✅ CORRECCIÓN: Usar new URL para imports dinámicos con Vite
-            const imageUrl = getImageUrl(key);
+            const imageUrl = images[`../../assets/images/destinations/${key}.jpg`];
 
             return (
               <article

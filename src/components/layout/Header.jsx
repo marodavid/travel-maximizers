@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X, Globe } from 'lucide-react';
+import { languages, paths } from '../../utils/routes';
 
 /**
  * Header Component - Navegación principal optimizada para SEO
@@ -14,25 +15,13 @@ import { Menu, X, Globe } from 'lucide-react';
  * @param {Object} props
  * @param {Object} props.t - Traducciones del idioma actual
  * @param {string} props.language - Código del idioma actual ('es', 'en', 'de')
- * @param {Function} props.onLanguageChange - Callback para cambiar idioma
  */
-export default function Header({ t, language, onLanguageChange }) {
+export default function Header({ t, language }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
 
-  const languages = [
-    { code: 'es', name: 'Español', flag: '🇪🇸' },
-    { code: 'en', name: 'English', flag: '🇬🇧' },
-    { code: 'de', name: 'Deutsch', flag: '🇩🇪' }
-  ];
-
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const toggleLangMenu = () => setIsLangMenuOpen(!isLangMenuOpen);
-
-  const handleLanguageChange = (code) => {
-    onLanguageChange(code);
-    setIsLangMenuOpen(false);
-  };
 
   const handleMobileNavClick = () => {
     setIsMenuOpen(false);
@@ -123,32 +112,31 @@ export default function Header({ t, language, onLanguageChange }) {
                 </span>
               </button>
 
-              {isLangMenuOpen && (
-                <div 
-                  className="absolute right-0 mt-2 w-40 sm:w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2"
-                  role="menu"
-                  aria-label="Selector de idioma"
-                >
-                  {languages.map((lang) => (
-                    <button
-                      key={lang.code}
-                      onClick={() => handleLanguageChange(lang.code)}
-                      className={`w-full text-left px-4 py-2 hover:bg-emerald-50 transition-colors flex items-center gap-2 ${
-                        language === lang.code 
-                          ? 'bg-emerald-50 text-emerald-600' 
-                          : 'text-gray-700'
-                      }`}
-                      role="menuitem"
-                      aria-current={language === lang.code ? 'true' : 'false'}
-                    >
-                      <span className="text-lg" aria-hidden="true">
-                        {lang.flag}
-                      </span>
-                      <span className="text-sm font-medium">{lang.name}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+              <div
+                className="absolute right-0 mt-2 w-40 sm:w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2"
+                hidden={!isLangMenuOpen}
+                role="menu"
+                aria-label="Selector de idioma"
+              >
+                {languages.map((lang) => (
+                  <a
+                    key={lang.code}
+                    href={paths.home[lang.code]} hrefLang={lang.code} lang={lang.code}
+                    className={`w-full text-left px-4 py-2 hover:bg-emerald-50 transition-colors flex items-center gap-2 ${
+                      language === lang.code
+                        ? 'bg-emerald-50 text-emerald-600'
+                        : 'text-gray-700'
+                    }`}
+                    role="menuitem"
+                    aria-current={language === lang.code ? 'true' : 'false'}
+                  >
+                    <span className="text-lg" aria-hidden="true">
+                      {lang.flag}
+                    </span>
+                    <span className="text-sm font-medium">{lang.name}</span>
+                  </a>
+                ))}
+              </div>
             </div>
 
             {/* Mobile menu button */}
