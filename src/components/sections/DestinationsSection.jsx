@@ -17,6 +17,7 @@ const images = import.meta.glob('../../assets/images/destinations/*.jpg', { eage
  */
 export default function DestinationsSection({ t, onContactClick }) {
   const destinationKeys = [
+    "japon",
     "italia",
     "jordania",
     "tailandia",
@@ -28,7 +29,6 @@ export default function DestinationsSection({ t, onContactClick }) {
     "brasil",
     "croacia",
     "austria",
-    "japon",
     "oktoberfest",
     "mundo",
   ];

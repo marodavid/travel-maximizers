@@ -10,6 +10,8 @@ import ServicesSection from './sections/ServicesSection';
 import DestinationsSection from './sections/DestinationsSection';
 import FAQSection from './sections/FAQSection';
 import CTASection from './sections/CTASection';
+import { paths } from '../utils/routes';
+import { japanCopy } from '../pages/japanCopy';
 
 export default function TravelMaximizers({ language }) {
   const [formMode, setFormMode] = useState(null);
@@ -25,6 +27,9 @@ export default function TravelMaximizers({ language }) {
         <PlanningSection t={t} />
         <ServicesSection t={t} onContactClick={openForm} />
         <SampleItinerary t={t} />
+        <p className="mx-auto -mt-2 max-w-4xl px-6 pb-10 text-center sm:px-8">
+          <a className="font-semibold text-emerald-800 underline underline-offset-4" href={paths.japan[language]}>{japanCopy[language].homeLink}</a>
+        </p>
         <AboutSection t={t} language={language} onContactClick={openForm} />
         <DestinationsSection t={t} onContactClick={openForm} />
         <FAQSection t={t} onContactClick={openForm} />

@@ -15,8 +15,10 @@ import { languages, paths } from '../../utils/routes';
  * @param {Object} props
  * @param {Object} props.t - Traducciones del idioma actual
  * @param {string} props.language - Código del idioma actual ('es', 'en', 'de')
+ * @param {string} [props.page='home'] - Página que conserva el selector de idioma
  */
-export default function Header({ t, language }) {
+export default function Header({ t, language, page = 'home' }) {
+  const homeHref = (anchor) => page === 'home' ? anchor : paths.home[language] + anchor;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
 
@@ -36,7 +38,7 @@ export default function Header({ t, language }) {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <div className="flex-shrink-0">
-            <a href="#inicio" aria-label={"Travel Maximizers · " + t.nav.home}>
+            <a href={homeHref('#inicio')} aria-label={"Travel Maximizers · " + t.nav.home}>
               <span className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-emerald-600 to-teal-700 bg-clip-text text-transparent">
                 Travel Maximizers
               </span>
@@ -49,43 +51,43 @@ export default function Header({ t, language }) {
             aria-label={t.nav.mainLabel}
           >
             <a 
-              href="#inicio" 
+              href={homeHref('#inicio')}
               className="text-gray-700 hover:text-emerald-600 transition-colors"
             >
               {t.nav.home}
             </a>
             <a
-              href="#nosotros"
+              href={homeHref('#nosotros')}
               className="text-gray-700 hover:text-emerald-600 transition-colors"
             >
               {t.nav.about}
             </a>
             <a
-              href="#como-funciona"
+              href={homeHref('#como-funciona')}
               className="text-gray-700 hover:text-emerald-600 transition-colors"
             >
               {t.nav.process}
             </a>
             <a
-              href="#servicios"
+              href={homeHref('#servicios')}
               className="text-gray-700 hover:text-emerald-600 transition-colors"
             >
               {t.nav.services}
             </a>
             <a
-              href="#suggested-destinations"
+              href={homeHref('#suggested-destinations')}
               className="text-gray-700 hover:text-emerald-600 transition-colors"
             >
               {t.nav.destinations}
             </a>
             <a
-              href="#contacto"
+              href={homeHref('#contacto')}
               className="text-gray-700 hover:text-emerald-600 transition-colors"
             >
               {t.nav.contact}
             </a>
             <a 
-              href="#faq" 
+              href={homeHref('#faq')}
               className="text-gray-700 hover:text-emerald-600 transition-colors"
             >
               {t.nav.faq}
@@ -121,7 +123,7 @@ export default function Header({ t, language }) {
                 {languages.map((lang) => (
                   <a
                     key={lang.code}
-                    href={paths.home[lang.code]} hrefLang={lang.code} lang={lang.code}
+                    href={paths[page][lang.code]} hrefLang={lang.code} lang={lang.code}
                     className={`w-full text-left px-4 py-2 hover:bg-emerald-50 transition-colors flex items-center gap-2 ${
                       language === lang.code
                         ? 'bg-emerald-50 text-emerald-600'
@@ -159,49 +161,49 @@ export default function Header({ t, language }) {
         <div className="lg:hidden bg-white border-t" role="navigation" aria-label={t.nav.mainLabel}>
           <div className="px-2 pt-2 pb-3 space-y-1">
             <a 
-              href="#inicio" 
+              href={homeHref('#inicio')}
               onClick={handleMobileNavClick} 
               className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
             >
               {t.nav.home}
             </a>
             <a 
-              href="#nosotros" 
+              href={homeHref('#nosotros')}
               onClick={handleMobileNavClick} 
               className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
             >
               {t.nav.about}
             </a>
             <a
-              href="#como-funciona"
+              href={homeHref('#como-funciona')}
               onClick={handleMobileNavClick}
               className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
             >
               {t.nav.process}
             </a>
             <a
-              href="#servicios"
+              href={homeHref('#servicios')}
               onClick={handleMobileNavClick}
               className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
             >
               {t.nav.services}
             </a>
             <a
-              href="#suggested-destinations"
+              href={homeHref('#suggested-destinations')}
               onClick={handleMobileNavClick}
               className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
             >
               {t.nav.destinations}
             </a>
             <a
-              href="#faq"
+              href={homeHref('#faq')}
               onClick={handleMobileNavClick}
               className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
             >
               {t.nav.faq}
             </a>
             <a
-              href="#contacto"
+              href={homeHref('#contacto')}
               onClick={handleMobileNavClick} 
               className="block px-3 py-2 text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 rounded-md transition-colors"
             >

@@ -7,11 +7,12 @@ import { alternates, paths, resolveRoute, SITE } from '../src/utils/routes.js';
 const fileFor = path => path === '/' ? 'dist/index.html' : `dist${path}.html`;
 const tagCount = (html, pattern) => [...html.matchAll(pattern)].length;
 const escape = input => input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const homeLabels = {"es":"Volver a la página principal","en":"Back to the homepage","de":"Zurück zur Startseite"};
 const robotsMode = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production' ? 'index, follow, max-image-preview:large' : 'noindex, follow';
 
 test('all sitemap URLs have full pre-rendered pages, consistent head tags and real assets', async () => {
   const sitemap = await readFile('dist/sitemap.xml', 'utf8');
-  assert.equal(tagCount(sitemap, /<url>/g), 3);
+  assert.equal(tagCount(sitemap, /<url>/g), 6);
   assert.match(await readFile('dist/robots.txt', 'utf8'), /Sitemap: https:\/\/www\.travelmaximizers\.com\/sitemap\.xml/);
   const titles = new Set();
   for (const [page, locales] of Object.entries(paths)) {
@@ -39,13 +40,30 @@ test('all sitemap URLs have full pre-rendered pages, consistent head tags and re
       assert.ok(html.includes('Shibuya Sky') && html.includes('WhatsApp'));
       assert.equal(tagCount(html, /cdn\.jsdelivr\.net.*?email\.min\.js/g), 1);
       assert.ok(!html.includes('file:///'));
-      for (const [locale, home] of Object.entries(paths.home)) {
-        assert.match(html, new RegExp(`<a[^>]+href="${escape(home)}"[^>]+hrefLang="${locale}"`, 'i'));
+      const header = html.match(/<header\b[^>]*role="banner"[\s\S]*?<\/header>/)?.[0];
+      assert.ok(header, `missing shared header on ${path}`);
+      for (const [locale, localizedPath] of Object.entries(locales)) {
+        assert.match(header, new RegExp(`<a[^>]+href="${escape(localizedPath)}"[^>]+hrefLang="${locale}"`, 'i'));
       }
-      assert.match(html, /id="faq-answer-1"/);
-      assert.match(html, /hidden[^>]+id="faq-answer-1"/);
-      assert.ok(html.includes('id="servicios"') && html.includes('640w'));
-      assert.ok(!html.includes('japon-en-familia') && !html.includes('japan-with-kids'));
+      const prefix = page === 'home' ? '' : paths.home[language];
+      for (const section of ['inicio', 'nosotros', 'como-funciona', 'servicios', 'suggested-destinations', 'contacto', 'faq']) {
+        assert.ok(header.includes(`href="${prefix}#${section}"`), `missing header link to ${section} on ${path}`);
+      }
+      if (page === 'home') {
+        assert.match(html, /id="faq-answer-1"/);
+        assert.match(html, /hidden[^>]+id="faq-answer-1"/);
+        assert.ok(html.includes('id="servicios"') && html.includes('640w'));
+        const destinationSection = html.match(/<section\b[^>]*id="suggested-destinations"[\s\S]*?<\/section>/)?.[0];
+        assert.ok(destinationSection);
+        const cards = [...destinationSection.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match => match[0]);
+        assert.equal(cards.length, 14);
+        assert.match(cards[0], /src="[^"]*\/japon-[^"]+\.jpg"/);
+        assert.ok(cards.every(card => card.includes('<button') && !card.includes(`href="${paths.japan[language]}"`)));
+        assert.ok(html.includes(`href="${paths.japan[language]}"`));
+      } else {
+        assert.ok(html.includes(`href="${paths.home[language]}#servicios"`));
+        assert.match(html, new RegExp(`<a href="${escape(paths.home[language])}"[^>]+>${homeLabels[language]}</a></div></section></main>`));
+      }
       const localAssets = [...html.matchAll(/(?:src|href)="(\/(?:assets|images)\/[^"]+)"/g)].map(match => match[1]);
       const allAssets = new Set([...localAssets, '/images/travel-maximizers-social.jpg', '/images/laura-david-tailandia-1200.webp']);
       for (const asset of allAssets) await access(join('dist', asset));
