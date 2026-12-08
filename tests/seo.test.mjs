@@ -58,8 +58,8 @@ test('all sitemap URLs have full pre-rendered pages, consistent head tags and re
         const cards = [...destinationSection.matchAll(/<article\b[\s\S]*?<\/article>/g)].map(match => match[0]);
         assert.equal(cards.length, 14);
         assert.match(cards[0], /src="[^"]*\/japon-[^"]+\.jpg"/);
-        assert.ok(cards[0].includes(`href="${paths.japan[language]}"`));
-        assert.ok(cards.slice(1).every(card => card.includes('<button') && !card.includes(`href="${paths.japan[language]}"`)));
+        assert.ok(cards.every(card => card.includes('<button') && !card.includes(`href="${paths.japan[language]}"`)));
+        assert.ok(html.includes(`href="${paths.japan[language]}"`));
       } else {
         assert.ok(html.includes(`href="${paths.home[language]}#servicios"`));
         assert.match(html, new RegExp(`<a href="${escape(paths.home[language])}"[^>]+>${homeLabels[language]}</a></div></section></main>`));

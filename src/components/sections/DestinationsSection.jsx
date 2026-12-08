@@ -13,10 +13,9 @@ const images = import.meta.glob('../../assets/images/destinations/*.jpg', { eage
  * 
  * @param {Object} props
  * @param {Object} props.t - Traducciones del idioma actual
- * @param {string} props.japanHref - Ruta de Japón para el idioma actual
  * @param {Function} props.onContactClick - Callback para abrir el formulario de contacto
  */
-export default function DestinationsSection({ t, onContactClick, japanHref }) {
+export default function DestinationsSection({ t, onContactClick }) {
   const destinationKeys = [
     "japon",
     "italia",
@@ -64,15 +63,12 @@ export default function DestinationsSection({ t, onContactClick, japanHref }) {
 
             const imageUrl = images[`../../assets/images/destinations/${key}.jpg`];
 
-            const href = key === "japon" ? japanHref : undefined;
-            const ctaClass = "mt-6 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-lg";
-
             return (
               <article
                 key={key}
                 className="group h-96 w-full [perspective:1000px]"
               >
-                <div className={`relative h-full w-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]${href ? " group-focus-within:[transform:rotateY(180deg)]" : ""}`}>
+                <div className="relative h-full w-full rounded-xl shadow-lg transition-all duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
 
                   {/* Front */}
                   <div className="absolute inset-0">
@@ -104,15 +100,12 @@ export default function DestinationsSection({ t, onContactClick, japanHref }) {
                         {dest.description}
                       </p>
 
-                      {href ? (
-                        <a href={href} className={ctaClass}>
-                          {t.suggestedDestinations.consultButton}
-                        </a>
-                      ) : (
-                        <button onClick={onContactClick} className={ctaClass}>
-                          {key === 'mundo' ? t.suggestedDestinations.customButton : t.suggestedDestinations.consultButton}
-                        </button>
-                      )}
+                      <button
+                        onClick={onContactClick}
+                        className="mt-6 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-full text-sm font-semibold transition-all duration-200 transform hover:scale-105 active:scale-95 shadow-md hover:shadow-lg"
+                      >
+                        {key === 'mundo' ? t.suggestedDestinations.customButton : t.suggestedDestinations.consultButton}
+                      </button>
                     </div>
                   </div>
 
