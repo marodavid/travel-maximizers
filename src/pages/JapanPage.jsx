@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { languages, paths } from '../utils/routes';
+import { paths } from '../utils/routes';
 import translations from '../translations';
 import { japanCopy } from './japanCopy';
 import { SampleItinerary } from '../components/sections/PlanningSection';
+import Header from '../components/layout/Header';
 import ContactFormModal from '../components/layout/ContactFormModal';
 
 export default function JapanPage({ language }) {
@@ -12,17 +13,8 @@ export default function JapanPage({ language }) {
   const titleClass = 'mt-8 text-2xl font-bold text-gray-900 sm:text-3xl';
   return (
     <div className="min-h-screen bg-white text-gray-800">
-      <header className="border-b border-emerald-100 bg-white">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 py-5">
-          <a className="text-xl font-bold text-emerald-800" href={paths.home[language]}>Travel Maximizers</a>
-          <nav className="flex flex-wrap gap-3 text-sm" aria-label={copy.variants}>
-            {languages.map(({ code, name }) => (
-              <a key={code} href={paths.japan[code]} hrefLang={code} lang={code} aria-current={code === language ? 'page' : undefined} className="text-emerald-900 underline underline-offset-4">{name}</a>
-            ))}
-          </nav>
-        </div>
-      </header>
-      <main>
+      <Header t={t} language={language} page="japan" />
+      <main className="pt-16">
         <section className="mx-auto max-w-4xl px-6 pb-3 pt-10 sm:px-8 sm:pt-14">
           <h1 className="text-4xl font-bold tracking-tight text-gray-950 sm:text-5xl">{copy.heading}</h1>
           <p className="mt-4 max-w-3xl text-lg leading-relaxed">{copy.intro}</p>

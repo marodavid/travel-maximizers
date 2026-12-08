@@ -39,10 +39,16 @@ test('all sitemap URLs have full pre-rendered pages, consistent head tags and re
       assert.ok(html.includes('Shibuya Sky') && html.includes('WhatsApp'));
       assert.equal(tagCount(html, /cdn\.jsdelivr\.net.*?email\.min\.js/g), 1);
       assert.ok(!html.includes('file:///'));
+      const header = html.match(/<header\b[^>]*role="banner"[\s\S]*?<\/header>/)?.[0];
+      assert.ok(header, `missing shared header on ${path}`);
+      for (const [locale, localizedPath] of Object.entries(locales)) {
+        assert.match(header, new RegExp(`<a[^>]+href="${escape(localizedPath)}"[^>]+hrefLang="${locale}"`, 'i'));
+      }
+      const prefix = page === 'home' ? '' : paths.home[language];
+      for (const section of ['inicio', 'nosotros', 'como-funciona', 'servicios', 'suggested-destinations', 'contacto', 'faq']) {
+        assert.ok(header.includes(`href="${prefix}#${section}"`), `missing header link to ${section} on ${path}`);
+      }
       if (page === 'home') {
-        for (const [locale, home] of Object.entries(paths.home)) {
-          assert.match(html, new RegExp(`<a[^>]+href="${escape(home)}"[^>]+hrefLang="${locale}"`, 'i'));
-        }
         assert.match(html, /id="faq-answer-1"/);
         assert.match(html, /hidden[^>]+id="faq-answer-1"/);
         assert.ok(html.includes('id="servicios"') && html.includes('640w'));
